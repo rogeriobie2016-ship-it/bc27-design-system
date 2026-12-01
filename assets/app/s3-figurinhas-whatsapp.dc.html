@@ -163,6 +163,19 @@
 </sc-for>
 </div>
 </sc-for>
+<sc-if value="{{ memeOn }}" hint-placeholder-val="{{ true }}">
+<span style="font-weight:600;font-size:12px;letter-spacing:.16em;color:{{ b.sub }}">MEMES COM FOTO</span>
+<sc-if value="{{ memeHelp }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;max-width:720px;text-wrap:pretty;color:{{ b.sub }}">Clique numa figurinha (ou arraste a imagem em cima) para colocar a foto do meme. Fica salva neste navegador e entra no download do pacote “Memes com foto”. Só entram no ZIP as que tiverem foto.</span></sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:28px">
+<sc-for list="{{ memes }}" as="s" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;width:{{ sz }}px;height:{{ sz }}px"><div data-set="fotos" style="position:absolute;left:0;top:0;width:512px;height:512px;transform:scale({{ esc }});transform-origin:0 0" data-nome="{{ s.num }} {{ s.label }}"><sc-if value="{{ guias }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;outline:2px solid {{ b.guide }}"></div><div style="position:absolute;inset:16px;outline:2px dashed {{ b.guide }}"></div></sc-if><div style="position:absolute;inset:0;filter:url(#bcdie)">
+<div style="position:absolute;left:{{ s.f.x }}px;top:{{ s.f.y }}px;width:{{ s.f.w }}px;height:{{ s.f.h }}px;border-radius:{{ s.f.rad }};transform:rotate({{ s.f.r }}deg);overflow:hidden;background:#FBF99D;border:10px solid #03633B;box-sizing:border-box"><sc-if value="{{ s.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ s.foto }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ s.vazio }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:14px;border:5px dashed #03633B;border-radius:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#03633B"><span style="font-weight:800;font-size:34px;line-height:1">+ FOTO</span><span style="font-weight:600;font-size:24px;line-height:1.1;max-width:80%">{{ s.dica }}</span></div></sc-if></div>
+<sc-for list="{{ s.caps }}" as="c" hint-placeholder-count="1"><div style="position:absolute;left:{{ c.x }}px;top:{{ c.y }}px;width:{{ c.w }}px;height:{{ c.h }}px;background:{{ c.bg }};border-radius:{{ c.rad }}px;clip-path:{{ c.clip }};transform:rotate({{ c.r }}deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:800;font-stretch:75%;line-height:.86;letter-spacing:-.01em;white-space:nowrap"><sc-for list="{{ c.lines }}" as="l" hint-placeholder-count="1"><span style="font-size:{{ l.fs }}px;color:{{ l.c }}">{{ l.t }}</span></sc-for></div></sc-for>
+<div style="position:absolute;left:{{ s.tag.x }}px;top:{{ s.tag.y }}px;padding:9px 14px;background:#FFFFFF;border-radius:999px;transform:rotate({{ s.tag.r }}deg);display:flex"><img src="../img/st/icone-verde.png" style="width:112px;display:block"></div>
+</div></div><sc-if value="{{ s.edit }}" hint-placeholder-val="{{ false }}"><div onClick="{{ s.pick }}" onDragOver="{{ s.over }}" onDrop="{{ s.drop }}" title="Clique ou arraste uma foto" style="position:absolute;inset:0;cursor:pointer"></div></sc-if></div><span style="font-weight:600;font-size:13px;line-height:1.3;max-width:{{ sz }}px;color:{{ b.sub }}">{{ s.num }} · {{ s.label }}</span><sc-if value="{{ s.temFoto }}" hint-placeholder-val="{{ false }}"><button onClick="{{ s.del }}" style="align-self:flex-start;font-family:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid {{ b.sub }};background:transparent;color:{{ b.sub }};cursor:pointer">remover foto</button></sc-if></div>
+</sc-for>
+</div>
+</sc-if>
 </section>
 </sc-for>
 <div style="height:32px"></div>
@@ -199,6 +212,26 @@ const IC={
   clip:svg('0 0 100 100','<rect x="14" y="12" width="72" height="84" rx="8" fill="'+Y+'" stroke="'+G+'" stroke-width="6"/><rect x="34" y="4" width="32" height="16" rx="5" fill="'+G+'"/><rect x="26" y="34" width="12" height="12" rx="2" fill="'+V+'"/><rect x="26" y="56" width="12" height="12" rx="2" fill="'+V+'"/><rect x="26" y="78" width="12" height="10" rx="2" fill="'+B+'"/><path d="M46 40 H74 M46 62 H74 M46 83 H66" stroke="'+G+'" stroke-width="6" stroke-linecap="round"/>'),
   folder:svg('0 0 100 100','<rect x="26" y="10" width="50" height="56" rx="4" fill="'+V+'" stroke="'+G+'" stroke-width="5" transform="rotate(8 51 38)"/><path d="M6 32 a6 6 0 0 1 6 -6 h24 l8 10 h44 a6 6 0 0 1 6 6 v44 a6 6 0 0 1 -6 6 H12 a6 6 0 0 1 -6 -6Z" fill="'+Y+'" stroke="'+G+'" stroke-width="6" stroke-linejoin="round"/>'),
   rings:svg('0 0 110 80','<circle cx="38" cy="40" r="28" fill="none" stroke="'+G+'" stroke-width="13"/><circle cx="72" cy="40" r="28" fill="none" stroke="'+V+'" stroke-width="13"/><path d="M58 18 A28 28 0 0 1 66 13" stroke="'+G+'" stroke-width="13" fill="none"/>'),
+
+  mic:svg('0 0 100 100','<rect x="34" y="4" width="32" height="54" rx="16" fill="'+Y+'" stroke="'+G+'" stroke-width="6"/><path d="M22 44 C22 66 34 74 50 74 C66 74 78 66 78 44" stroke="'+G+'" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M50 74 V92 M32 94 H68" stroke="'+G+'" stroke-width="7" stroke-linecap="round"/><path d="M42 20 H58 M42 32 H58" stroke="'+V+'" stroke-width="5" stroke-linecap="round"/>'),
+  micOff:svg('0 0 100 100','<rect x="34" y="4" width="32" height="54" rx="16" fill="'+Y+'" stroke="'+G+'" stroke-width="6"/><path d="M22 44 C22 66 34 74 50 74 C66 74 78 66 78 44" stroke="'+G+'" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M50 74 V92 M32 94 H68" stroke="'+G+'" stroke-width="7" stroke-linecap="round"/><path d="M12 10 L88 90" stroke="'+B+'" stroke-width="10" stroke-linecap="round"/>'),
+  cake:svg('0 0 100 100','<rect x="12" y="50" width="76" height="40" rx="6" fill="'+Y+'" stroke="'+G+'" stroke-width="6"/><path d="M12 64 C24 72 36 56 50 64 C64 72 76 56 88 64" stroke="'+V+'" stroke-width="6" fill="none"/><rect x="46" y="26" width="8" height="24" fill="'+B+'"/><path d="M50 4 C58 14 56 22 50 22 C44 22 42 14 50 4Z" fill="'+V+'" stroke="'+G+'" stroke-width="3"/><rect x="4" y="88" width="92" height="8" rx="4" fill="'+G+'"/>'),
+  party:svg('0 0 100 100','<path d="M8 94 L32 28 L74 70Z" fill="'+Y+'" stroke="'+G+'" stroke-width="6" stroke-linejoin="round"/><path d="M20 62 L44 84 M26 46 L60 76" stroke="'+V+'" stroke-width="6"/><circle cx="70" cy="16" r="7" fill="'+B+'"/><circle cx="90" cy="44" r="6" fill="'+V+'"/><path d="M50 8 l6 12 M78 62 l16 -4 M60 36 C68 26 80 32 88 22" stroke="'+G+'" stroke-width="5" stroke-linecap="round" fill="none"/>'),
+  battery:svg('0 0 100 100','<rect x="6" y="28" width="80" height="44" rx="8" fill="'+Y+'" stroke="'+G+'" stroke-width="6"/><rect x="86" y="40" width="9" height="20" rx="3" fill="'+G+'"/><rect x="16" y="38" width="14" height="24" rx="3" fill="'+B+'"/>'),
+  wifi:svg('0 0 100 100','<path d="M10 42 C34 18 66 18 90 42 M24 58 C40 42 60 42 76 58 M38 74 C46 66 54 66 62 74" stroke="'+G+'" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="50" cy="88" r="7" fill="'+G+'"/><path d="M14 12 L86 92" stroke="'+B+'" stroke-width="10" stroke-linecap="round"/>'),
+  clock:svg('0 0 100 100','<circle cx="50" cy="52" r="42" fill="'+Y+'" stroke="'+G+'" stroke-width="8"/><path d="M50 52 V26 M50 52 L68 62" stroke="'+G+'" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="50" cy="52" r="6" fill="'+B+'"/>'),
+  sun:svg('0 0 100 100','<path d="M50 4 V16 M50 84 V96 M4 50 H16 M84 50 H96 M17 17 L26 26 M74 74 L83 83 M83 17 L74 26 M26 74 L17 83" stroke="'+G+'" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="50" r="26" fill="'+Y+'" stroke="'+G+'" stroke-width="6"/>'),
+  moon:svg('0 0 100 100','<path d="M60 6 C32 10 14 32 14 56 C14 80 34 96 58 96 C74 96 86 88 92 76 C58 82 34 50 60 6Z" fill="'+Y+'" stroke="'+G+'" stroke-width="6" stroke-linejoin="round"/><path d="'+STAR4+'" fill="'+V+'" transform="translate(66 18) scale(.26)"/><circle cx="86" cy="54" r="4" fill="'+B+'"/>'),
+  camera:svg('0 0 100 100','<path d="M32 30 L40 14 H60 L68 30Z" fill="'+G+'"/><rect x="6" y="28" width="88" height="62" rx="10" fill="'+Y+'" stroke="'+G+'" stroke-width="6"/><circle cx="50" cy="59" r="20" fill="'+G+'"/><circle cx="50" cy="59" r="10" fill="'+B+'"/><circle cx="80" cy="42" r="4" fill="'+V+'"/>'),
+  trophy:svg('0 0 100 100','<path d="M28 18 H12 C12 36 20 42 28 42 M72 18 H88 C88 36 80 42 72 42" stroke="'+G+'" stroke-width="6" fill="none"/><path d="M28 8 H72 V40 C72 56 62 64 50 64 C38 64 28 56 28 40Z" fill="'+Y+'" stroke="'+G+'" stroke-width="6" stroke-linejoin="round"/><path d="M44 62 H56 V80 H44Z" fill="'+G+'"/><rect x="26" y="80" width="48" height="14" rx="3" fill="'+G+'"/><path d="'+STAR4+'" fill="'+V+'" transform="translate(39 21) scale(.22)"/>'),
+  fire:svg('0 0 100 100','<path d="M50 4 C58 26 82 36 82 62 C82 82 68 96 50 96 C32 96 18 82 18 62 C18 46 28 36 34 26 C38 38 42 42 48 44 C46 28 44 16 50 4Z" fill="'+V+'" stroke="'+G+'" stroke-width="6" stroke-linejoin="round"/><path d="M50 52 C56 62 66 66 66 78 C66 88 58 94 50 94 C42 94 34 88 34 78 C34 70 40 66 42 60 C46 66 48 66 50 52Z" fill="'+Y+'"/>'),
+  exclam:svg('0 0 100 100','<path d="M36 6 H64 L58 66 H42Z" fill="'+Y+'" stroke="'+G+'" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="84" r="11" fill="'+V+'" stroke="'+G+'" stroke-width="6"/>'),
+  question:svg('0 0 100 100','<path d="M26 34 C26 16 40 6 54 6 C70 6 80 18 80 30 C80 46 60 50 60 66 V70 H42 V64 C42 44 62 42 62 30 C62 24 58 20 52 20 C46 20 44 26 44 34Z" fill="'+Y+'" stroke="'+G+'" stroke-width="6" stroke-linejoin="round"/><circle cx="51" cy="86" r="10" fill="'+V+'" stroke="'+G+'" stroke-width="6"/>'),
+  xmark:svg('0 0 100 100','<circle cx="50" cy="50" r="44" fill="'+Y+'" stroke="'+G+'" stroke-width="6"/><path d="M32 32 L68 68 M68 32 L32 68" stroke="'+G+'" stroke-width="13" stroke-linecap="round"/>'),
+  laugh:svg('0 0 100 100','<circle cx="50" cy="50" r="44" fill="'+Y+'" stroke="'+G+'" stroke-width="6"/><path d="M24 40 L36 33 L24 26 M76 40 L64 33 L76 26" stroke="'+G+'" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 52 H78 C78 72 66 86 50 86 C34 86 22 72 22 52Z" fill="'+G+'"/><path d="M34 74 C44 68 56 68 66 74 C60 82 40 82 34 74Z" fill="'+V+'"/><path d="M8 40 C0 52 4 62 12 60 C18 58 18 50 8 40Z M92 40 C100 52 96 62 88 60 C82 58 82 50 92 40Z" fill="'+B+'"/>'),
+  shock:svg('0 0 100 100','<circle cx="50" cy="50" r="44" fill="'+Y+'" stroke="'+G+'" stroke-width="6"/><circle cx="34" cy="38" r="8" fill="'+G+'"/><circle cx="66" cy="38" r="8" fill="'+G+'"/><path d="M24 24 L40 20 M76 24 L60 20" stroke="'+G+'" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="70" rx="12" ry="15" fill="'+G+'"/>'),
+  cool:svg('0 0 100 100','<circle cx="50" cy="50" r="44" fill="'+Y+'" stroke="'+G+'" stroke-width="6"/><path d="M12 36 H88 M20 36 C20 54 44 54 44 36 M56 36 C56 54 80 54 80 36" stroke="'+G+'" stroke-width="6" fill="'+G+'"/><path d="M32 68 C42 78 60 78 70 66" stroke="'+G+'" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M26 40 L32 40" stroke="'+V+'" stroke-width="4" stroke-linecap="round"/>'),
+  badge:svg('0 0 100 100','<rect x="18" y="20" width="64" height="76" rx="8" fill="'+Y+'" stroke="'+G+'" stroke-width="6"/><rect x="40" y="4" width="20" height="24" rx="4" fill="'+B+'"/><circle cx="50" cy="48" r="11" fill="'+G+'"/><path d="M32 80 C34 68 42 64 50 64 C58 64 66 68 68 80Z" fill="'+G+'"/>'),
 };
 const BURST=(c,n,ri)=>{let d='';for(let k=0;k<n*2;k++){const a=Math.PI*k/n,rr=k%2?ri:50;d+=(k?'L':'M')+(50+rr*Math.sin(a)).toFixed(1)+' '+(50-rr*Math.cos(a)).toFixed(1);}return svg('0 0 100 100','<path d="'+d+'Z" fill="'+c+'"/>');};
 const TH={ g:{bg:G,fg:[Y,W,V],dot:Y}, y:{bg:Y,fg:[G,G,G],dot:V}, v:{bg:V,fg:[G,G,G],dot:Y}, b:{bg:B,fg:[W,Y,W],dot:Y} };
@@ -292,18 +325,175 @@ function sets(palha){
     {lines:['ATA NO','DRIVE'],layout:'stamp',ic:IC.folder,badgeC:Y,badgeIs:80},
     {lines:['VALEU PELA','PARCERIA'],layout:'stamp',ic:IC.rings,badgeC:Y,badgeIs:88,palha:true},
    ]),
+   S('RECADOS DO TIME',[
+    {lines:['ATENÇÃO','TIME BC!'],layout:'stamp',ic:IC.bolt,back:{k:'burst',c:Y},badgeC:G,badgeIs:84},
+    {lines:['INFORMAÇÃO','MASSA!'],layout:'stamp',ic:IC.stars,badgeC:Y,badgeIs:84,theme:'g',palha:true},
+    {lines:['GOSTAM?','REAGEM','SE SIM?'],layout:'balloon',ic:IC.hearts,icS:170,theme:'y'},
+    {lines:['REAGE COM','UM CORAÇÃO','SE SIM!'],layout:'balloon',ic:IC.heart(V),icS:170,theme:'g',extra:[{src:IC.heart(Y),x:330,y:380,w:80,r:14}]},
+    {lines:[['TMJ!',180]],layout:'stamp',ic:IC.thumb,badgeC:V,badgeIs:84,back:{k:'star',c:V},theme:'g'},
+    {lines:['NOVIDADE','NA ÁREA!'],layout:'stamp',ic:IC.crown,back:{k:'burst',c:V},badgeC:Y,badgeIs:84,theme:'b'},
+    {lines:['LEIAM','COM CARINHO'],layout:'bottom',ic:IC.eye,icS:200,icA:.9,theme:'y'},
+    {lines:['BORA','TIME!'],ic:IC.sneaker,icS:230,icA:.8,icR:4,palha:true},
+    {lines:['RECADO','IMPORTANTE'],layout:'stamp',ic:IC.env,badgeC:Y,badgeIs:84,theme:'v'},
+    {lines:['QUEM','TOPA?'],layout:'balloon',ic:IC.hand,icS:180,theme:'g'},
+    {lines:['MANDA','NO GRUPO'],layout:'bottom',ic:IC.phone,icS:200,back:{k:'patch',c:Y,pat:'cobogo'}},
+    {lines:['ORGULHO','DESSE TIME'],layout:'stamp',ic:IC.heart(V),badgeC:Y,badgeIs:84,back:{k:'star',c:Y},theme:'g'},
+    {lines:['FECHOU!'],layout:'stamp',ic:IC.check,badgeC:V,badgeIs:90,theme:'y',palha:true},
+    {lines:['SEGUE','O FIO'],layout:'bottom',ic:IC.fwd,icS:210,theme:'b'},
+    {lines:['OBRIGADA,','TIME!'],layout:'balloon',ic:IC.hearts,icS:170,theme:'v'},
+   ]),
+   S('MEMES BR',T([
+    [['SEXTOU!'],'party','stamp','g',{back:{k:'burst',c:Y}}],
+    [['TÁ PAGO'],'check','stamp','y',{back:{k:'star',c:V}}],
+    [['É O QUE','TEM PRA','HOJE'],'hand','top','g',{icS:170,palha:true}],
+    [['SEM','CONDIÇÕES'],'laugh','bottom','v',{icS:190}],
+    [['QUE','DELÍCIA,','CARA'],'hearts','balloon','y',{icS:170}],
+    [['NÃO','TANKEI'],'shock','stamp','b'],
+    [['RAPAZ...'],'eye','stamp','y',{back:{k:'burst',c:V}}],
+    [['TÔ','PASSADA'],'shock','top','g',{icS:190,palha:true}],
+    [['PARA','TUDO!'],'exclam','stamp','g',{back:{k:'burst',c:Y}}],
+    [['BIRL!'],'fire','stamp','v'],
+    [['SERVIU'],'crown','stamp','y',{back:{k:'star',c:V}}],
+    [['QUE FASE'],'clock','bottom','b',{icS:190}],
+    [['CONFIA'],'thumb','balloon','g',{icS:180}],
+    [['VAI DAR','NAMORO'],'hearts','top','y',{icS:220,icA:.8}],
+    [['SURREAL'],'stars','stamp','g',{back:{k:'burst',c:V}}],
+    [['É CAMPEÃO!'],'trophy','stamp','y',{back:{k:'burst',c:V}}],
+    [['SOCORRO'],'fire','stamp','b',{back:{k:'star',c:Y}}],
+    [['AI QUE','BURRO,','DÁ ZERO'],'question','balloon','y',{icS:150}],
+    [['ERROU!'],'xmark','stamp','g',{back:{k:'star',c:Y}}],
+    [['CHAMA!'],'fire','stamp','y',{palha:true}],
+    [['BRASIL,','SIL, SIL!'],'../img/s/cristo.png','top','g',{icS:200,icR:0,ov:12,back:{k:'circle',c:Y}}],
+    [['ESTOU','SEM','PALAVRAS'],'cool','bottom','v',{icS:180}],
+   ])),
+   S('REAÇÕES',T([
+    [['KKKKKK'],'laugh','stamp','y',{back:{k:'burst',c:V}}],
+    [['AMEI!'],IC.heart(V),'stamp','g',{back:{k:'star',c:Y}}],
+    [['CHOCADA'],'shock','stamp','b'],
+    [['ACEITO'],'check','stamp','v'],
+    [['JAMAIS'],'xmark','stamp','g',{palha:true}],
+    [['SIM!'],'thumb','stamp','y',{back:{k:'burst',c:V}}],
+    [['NÃO!'],'xmark','stamp','b',{back:{k:'star',c:Y}}],
+    [['TALVEZ...'],'question','bottom','y',{icS:170}],
+    [['VERDADE'],'check','stamp','g'],
+    [['AFF'],'eye','stamp','v',{back:{k:'burst',c:Y}}],
+    [['QUE ISSO?'],'shock','balloon','g',{icS:180}],
+    [['MORRI','DE RIR'],'laugh','top','y',{icS:200}],
+    [['NOSSA!'],'stars','stamp','b'],
+    [['TE AMO,','TIME'],'hearts','balloon','v',{icS:170}],
+    [['ARRASOU!'],'crown','stamp','g',{back:{k:'burst',c:Y}}],
+    [['CHORANDO','AQUI'],'laugh','bottom','g',{icS:190,palha:true}],
+   ])),
+   S('SAUDAÇÕES',T([
+    [['BOM DIA,','TIME!'],'sun','top','g',{icS:200,back:{k:'circle',c:Y}}],
+    [['BOA','TARDE'],'cup','bottom','y',{icS:200}],
+    [['BOA','NOITE'],'moon','top','b',{icS:200}],
+    [['BOM FDS!'],'party','stamp','v',{back:{k:'burst',c:Y}}],
+    [['SEGUNDOU'],'cup','stamp','g',{palha:true}],
+    [['FERIADÃO'],'sun','stamp','y',{back:{k:'star',c:V}}],
+    [['FÉRIAS!'],'plane','stamp','b'],
+    [['ATÉ','AMANHÃ'],'hand','balloon','g',{icS:170}],
+   ])),
+   S('EVENTO BC',T([
+    [['CHEGUEI NA','HARVARD'],'../img/s/zakim.png','top','g',{icS:260,icA:.7,icR:0,ov:10,palha:true}],
+    [['FILA DO','CRACHÁ'],'badge','stamp','y'],
+    [['PALCO','PRONTO'],'mic','top','g',{icS:190}],
+    [['AO VIVO'],'camera','stamp','b',{back:{k:'burst',c:Y}}],
+    [['CORRE PRO','AUDITÓRIO'],'sneaker','top','y',{icS:230,icA:.75}],
+    [['COFFEE','BREAK'],'cup','stamp','g',{back:{k:'patch',c:Y,pat:'azulejo'}}],
+    [['FOTO','OFICIAL'],'camera','bottom','v',{icS:200}],
+    [['MIC','LIGADO?'],'mic','balloon','g',{icS:160}],
+    [['SALA','CHEIA!'],'stars','stamp','y',{back:{k:'star',c:V}}],
+    [['NETWORKING'],'rings','stamp','g',{palha:true}],
+    [['FOI','LINDO!'],'hearts','bottom','b',{icS:200}],
+    [['VALEU,','BOSTON!'],'plane','stamp','g',{back:{k:'burst',c:Y}}],
+   ])),
+   S('DESCULPAS E ATRASOS',T([
+    [['FOI MAL!'],'hand','stamp','y'],
+    [['ATRASEI','5 MIN'],'clock','top','g',{icS:190}],
+    [['JÁ VOLTO'],'sneaker','stamp','b'],
+    [['SEM SINAL'],'wifi','stamp','g',{palha:true}],
+    [['TÔ NO','MUDO'],'micOff','top','y',{icS:180}],
+    [['ESQUECI,','PERDÃO'],'question','balloon','g',{icS:150}],
+    [['SEM','BATERIA'],'battery','bottom','v',{icS:200,icA:.6}],
+    [['ME LIGA','DEPOIS'],'phone','stamp','g'],
+   ])),
+   S('CELEBRAÇÃO',T([
+    [['PARABÉNS!'],'party','stamp','g',{back:{k:'burst',c:Y}}],
+    [['BATEMOS','A META!'],'trophy','top','y',{icS:200}],
+    [['É NÓS!'],'hearts','stamp','b'],
+    [['QUE','ORGULHO'],'crown','stamp','v',{back:{k:'star',c:Y}}],
+    [['NIVER','DO DIA'],'cake','top','g',{icS:200,palha:true}],
+    [['BRINDE!'],'cup','stamp','y',{back:{k:'burst',c:V}}],
+    [['MERECIDO'],'trophy','stamp','g'],
+    [['BORA','COMEMORAR'],'party','balloon','v',{icS:170}],
+   ])),
   ];
 }
+const T=list=>list.map(([lines,ic,layout,theme,x])=>Object.assign({lines,ic:typeof ic==='string'&&IC[ic]?IC[ic]:ic,layout,theme,badgeC:theme==='y'?V:Y},x||{}));
+const MK='bc27-fig-memes';
+const MEMES=[
+ {id:'nazare',dica:'Nazaré confusa',lay:'a',bot:['CALCULANDO','O ORÇAMENTO']},
+ {id:'luiza',dica:'Luiza no Canadá',lay:'c',top:['MENOS A LUIZA'],bot:['QUE TÁ','EM BOSTON']},
+ {id:'gloria',dica:'Glória Pires no Oscar',lay:'a',bot:['NÃO SOU CAPAZ','DE OPINAR']},
+ {id:'faustao',dica:'Faustão',lay:'b',top:['ERROU!']},
+ {id:'galvao',dica:'Galvão Bueno',lay:'c',top:['É TETRA!'],bot:['É BC27!']},
+ {id:'silvio',dica:'Silvio Santos',lay:'b',top:['QUEM QUER','UMA BC?']},
+ {id:'ines',dica:'Inês Brasil',lay:'a',bot:['ATACOU?','VOU ATACAR']},
+ {id:'caramelo',dica:'Vira-lata caramelo',lay:'b',top:['CARAMELO','APROVA']},
+ {id:'chaves',dica:'Chaves',lay:'c',top:['FOI SEM QUERER'],bot:['QUERENDO']},
+ {id:'gretchen',dica:'Gretchen',lay:'a',bot:['EU QUANDO','ABRE O DRIVE']},
+ {id:'rapaz',dica:'qualquer reação',lay:'b',top:['RAPAAAZ...']},
+ {id:'eu',dica:'foto sua ou do time',lay:'c',top:['EU NA BC27'],bot:['SERVINDO']},
+];
+function plate(ls,bg,fg,maxFs,rad,clip){
+  const lines=ls.map((t,k)=>({t,fs:Math.max(54,Math.min(maxFs,Math.floor(400/(t.length*.47)))),c:fg[k%fg.length]}));
+  const w=Math.round(Math.min(456,Math.max(220,Math.max(...lines.map(l=>l.t.length*l.fs*.47))+70)));
+  const h=Math.round(lines.reduce((a,l)=>a+l.fs*.86,0)+6*(lines.length-1)+48);
+  return {w,h,bg,rad,clip,lines};
+}
+function mkMeme(o,i,num,foto){
+  const sg=i%2?-1:1; let f,caps=[],tag;
+  if(o.lay==='a'){
+    const c=plate(o.bot,G,[Y,W],100,0,CLIPS[i%4]); c.r=sg*5; c.x=Math.round(256-c.w/2); c.y=Math.round(486-c.h-c.w*.04);
+    f={x:60,y:30,w:392,h:Math.max(220,c.y+40-30),rad:'40px',r:-sg*4}; caps=[c]; tag={x:sg>0?40:352,y:24,r:-sg*6};
+  } else if(o.lay==='b'){
+    const c=plate(o.top,i%4===1?Y:G,i%4===1?[G,G]:[Y,W],110,56,'none'); c.r=-sg*5; c.x=Math.round(256-c.w/2); c.y=Math.round(26+c.w*.04);
+    const s=Math.min(340,470-(c.y+c.h-40)); f={x:sg>0?470-s:42,y:c.y+c.h-40,w:s,h:s,rad:'50%',r:0}; caps=[c]; tag={x:sg>0?40:352,y:440,r:-sg*5};
+  } else {
+    const t=plate(o.top,Y,[G,G],86,24,'none'); t.r=-sg*4; t.x=Math.round(256-t.w/2); t.y=Math.round(24+t.w*.035);
+    const b=plate(o.bot,G,[W,Y],96,0,CLIPS[(i+1)%4]); b.r=sg*4; b.x=Math.round(256-b.w/2); b.y=Math.round(488-b.h-b.w*.035);
+    f={x:62,y:t.y+t.h-34,w:388,h:b.y+34-(t.y+t.h-34),rad:'28px',r:sg*2}; caps=[t,b]; tag={x:sg>0?360:40,y:Math.round(t.y+t.h-6),r:sg*6};
+  }
+  return {id:o.id,num:String(num).padStart(2,'0'),label:[...(o.top||[]),...(o.bot||[])].join(' '),dica:o.dica,f,caps,tag,foto:foto||false,vazio:!foto,temFoto:!!foto};
+}
 class Component extends DCLogic {
+  state = { fotos: {} };
+  componentDidMount() { this.lerFotos(); this.onSt = e => { if (e.key === MK) this.lerFotos(); }; window.addEventListener('storage', this.onSt); }
+  componentWillUnmount() { window.removeEventListener('storage', this.onSt); }
+  lerFotos() { try { this.setState({ fotos: JSON.parse(localStorage.getItem(MK) || '{}') }); } catch (e) {} }
+  salvar(f) { this.setState({ fotos: f }); try { localStorage.setItem(MK, JSON.stringify(f)); } catch (e) { alert('Sem espaço para salvar mais fotos neste navegador. Remova alguma e tente de novo.'); } }
+  pick(id) { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.onchange = () => inp.files[0] && this.carregar(id, inp.files[0]); inp.click(); }
+  carregar(id, file) {
+    if (!file || !/^image\//.test(file.type)) return;
+    const u = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const k = Math.min(1, 640 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); this.salvar({ ...this.state.fotos, [id]: c.toDataURL('image/jpeg', .86) }); };
+    img.src = u;
+  }
+  del(id) { const f = { ...this.state.fotos }; delete f[id]; this.salvar(f); }
   renderVals() {
     const p = this.props;
     const sz = p.tamanho ?? 256;
     const g = p.guias ?? false;
     const palha = p.palhinha ?? true;
+    const exp = (p.modo ?? 'comparar') === 'exportar', fil = p.filtro, all = !fil || fil === 'todas';
+    const todos = sets(palha), n0 = 16 + todos.reduce((a, x) => a + x.items.length, 0);
+    const memes = MEMES.map((o, i) => mkMeme(o, i, n0 + i, this.state.fotos[o.id])).filter(m => !exp || m.foto).map(m => ({ ...m, edit: !exp, pick: () => this.pick(m.id), over: e => e.preventDefault(), drop: e => { e.preventDefault(); this.carregar(m.id, e.dataTransfer.files[0]); }, del: e => { e.stopPropagation(); this.del(m.id); } }));
     return {
-      sz, esc: sz / 512, guias: g, palha, sets: sets(palha).filter(x => !p.filtro || p.filtro === 'todas' || x.key === p.filtro), showOp: !p.filtro || p.filtro === 'todas' || p.filtro === 'operacional',
-      showHead: (p.modo ?? 'comparar') === 'comparar',
-      boards: (p.modo ?? 'comparar') === 'exportar' ? [{ name: '', bg: 'transparent', ink: '#F5F4EC', sub: '#8C8B82', guide: 'rgba(255,255,255,.3)' }] : [
+      sz, esc: sz / 512, guias: g, palha, sets: todos.filter(x => all || x.key === fil), showOp: all || fil === 'operacional',
+      memes, memeOn: (all || fil === 'fotos') && memes.length > 0, memeHelp: !exp,
+      showHead: !exp,
+      boards: exp ? [{ name: '', bg: 'transparent', ink: '#F5F4EC', sub: '#8C8B82', guide: 'rgba(255,255,255,.3)' }] : [
         { name: 'Chat claro', bg: '#EFEAE2', ink: '#03633B', sub: '#3D5A4A', guide: 'rgba(3,99,59,.35)' },
         { name: 'Chat escuro', bg: '#0B141A', ink: '#FBF99D', sub: '#A9B8AF', guide: 'rgba(251,249,157,.35)' },
       ],

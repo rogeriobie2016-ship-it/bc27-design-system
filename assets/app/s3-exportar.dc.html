@@ -75,7 +75,7 @@ const FMT = { '16:9':[1920,1080], '9:16':[1080,1920], '1:1':[1080,1080], '4:5':[
 const BRAND = ['#0B5E37','#15E888','#FBF99D','#0A7BE5','#0D3A85','#FFFFFF'];
 const DESIGNS = [['post','s3-post','Post'],['palestrante','s3-palestrante','Palestrante'],['sponsor','s3-sponsor','Sponsor'],['redes','s3-redes','Redes'],['time','s3-time','Time'],['destaque','s3-destaque','Destaque'],['adesivo','s3-adesivo','Adesivo'],['padrao','s3-padrao','Padrão'],['slide','s3-slide','Slide'],['merch','s3-merch','Merch'],['gc','s3-gc','GC (quadro)'],['fundos','s3-fundos-reuniao','Fundos de reunião'],['paineis','s3-paineis','Painéis (posts e slides)'],['linkedin','s3-linkedin-time','LinkedIn do time'],['colecao','s3-colecao','Coleção (crachás, merch, camisas…)']];
 const SKIP = new Set(['largura','slotId','guia','dica','animar','pausar']);
-const FIGSETS = [['todas','Todas (66)'],['operacional','Operacional'],['beijos','Beijos das áreas'],['beijos-regioes','Beijos das regiões'],['humor','Humor'],['sotaques','Sotaques'],['institucional','Institucional']];
+const FIGSETS = [['todas','Todas (155 + fotos)'],['operacional','Operacional'],['beijos','Beijos das áreas'],['beijos-regioes','Beijos das regiões'],['humor','Humor'],['sotaques','Sotaques'],['recados','Recados do time'],['institucional','Institucional'],['memes','Memes BR'],['fotos','Memes com foto'],['reacoes','Reações'],['saudacoes','Saudações'],['evento','Evento BC'],['desculpas','Desculpas e atrasos'],['celebracao','Celebração']];
 const ALPHA = new Set(['mov', 'png']);
 const slug = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 class Component extends DCLogic {

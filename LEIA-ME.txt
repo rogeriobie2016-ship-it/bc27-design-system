@@ -3,7 +3,7 @@ BC STUDIO (BRAZIL CONFERENCE STUDIO) — LEIA-ME
 
 O QUE É
 Site com o design system da Brazil Conference 2027: cores, tipografia, logo,
-padrões, vinhetas e as ferramentas (Estúdio, Criar peças, Exportar, Coleção,
+padrões, vinhetas e as ferramentas (Estúdio, Criar peças, Merch, Exportar, Coleção,
 Painéis, LinkedIn do time, Fundos de reunião, Figurinhas, Ilustrações e Variações).
 
 Página inicial: index.html  (abre em  seu-endereco/#/inicio)
@@ -62,6 +62,9 @@ Troque o texto de "versao". Ele aparece no rodapé do menu.
 
 
 BOM SABER
+- Merch (menu Ferramentas) cria crachás, bolsas, cadernos, canetas, adesivos,
+  camisas e backdrop. Exporta SVG em camadas, PDF no tamanho real, PNG, mockup
+  JPG e um pacote ZIP com tudo. O arquivo de projeto (.json) reabre a arte.
 - O que cada pessoa faz no Estúdio e no Criar fica salvo só no navegador dela.
   O botão "Restaurar padrão" apaga isso e volta ao início.
 - As vinhetas são animações ao vivo. O botão "Baixar MP4" gera o vídeo na

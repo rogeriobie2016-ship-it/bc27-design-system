@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../js/dc-runtime.js"></script><script>new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(!n.querySelectorAll)return;var a=n.tagName==="IMG"?[n]:[];a=a.concat([].slice.call(n.querySelectorAll("img[loading=lazy]")));a.forEach(function(i){if(!/\{\{/.test(i.getAttribute("src")||""))i.loading="eager";});});});}).observe(document.documentElement,{subtree:true,childList:true});</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="../css/fonts.css" rel="stylesheet">
+<script src="../js/vendor/jszip.min.js"></script>
+<script src="../js/vendor/jspdf.umd.min.js"></script>
+<script src="../js/vendor/qrcode.min.js"></script>
+<style>body{margin:0;background:#121211;overflow:hidden}a{color:#FBF99D}a:hover{color:#15E888}input[type=range]{accent-color:#15E888;width:100%}</style>
+</helmet>
+<div style="font-family:'Bricolage Grotesque',sans-serif;color:#F5F4EC;height:100vh;min-width:1040px;display:flex;flex-direction:column;background:#121211">
+<div style="height:54px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;background:#0B5E37">
+<img src="../img/wm-amarelo.png" style="width:110px;flex:none">
+<span style="font-size:12px;font-weight:800;letter-spacing:.14em;color:#15E888;flex:none;margin-right:8px">MERCH</span>
+<div style="display:flex;gap:4px;flex-wrap:nowrap"><sc-for list="{{ pecas }}" as="o" hint-placeholder-count="7"><button onClick="{{ o.on }}" style="font-family:inherit;font-size:14px;font-weight:800;padding:7px 13px;border-radius:8px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.c }};cursor:pointer;white-space:nowrap">{{ o.l }}</button></sc-for></div>
+<span style="flex:1"></span>
+<sc-for list="{{ topo }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.on }}" title="{{ o.tip }}" style="font-family:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:8px;border:1px solid rgba(245,244,236,.35);background:{{ o.bg }};color:{{ o.c }};cursor:pointer;white-space:nowrap">{{ o.l }}</button></sc-for>
+</div>
+<div style="flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr) 330px">
+
+<div style="overflow:auto;padding:16px;display:flex;flex-direction:column;gap:20px;border-right:1px solid #2E2E2B">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#8C8B82">MODELOS · {{ pecaNome }}</span>
+<div style="display:grid;grid-template-columns:{{ modCols }};gap:8px"><sc-for list="{{ modelos }}" as="m" hint-placeholder-count="4"><button onClick="{{ m.on }}" style="font-family:inherit;padding:6px;border-radius:8px;border:1px solid #3A3A36;background:#1C1C1A;color:#F5F4EC;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left"><div style="border-radius:4px;overflow:hidden;pointer-events:none">{{ m.thumb }}</div><span style="font-size:12px;font-weight:700">{{ m.n }}</span></button></sc-for></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#8C8B82">ADICIONAR</span>
+<div style="display:flex;flex-wrap:wrap;gap:5px"><sc-for list="{{ tabs }}" as="o" hint-placeholder-count="11"><button onClick="{{ o.on }}" style="font-family:inherit;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.c }};cursor:pointer;white-space:nowrap">{{ o.l }}</button></sc-for></div>
+<sc-if value="{{ libHint }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;line-height:1.4;color:#8C8B82">{{ libHint }}</span></sc-if>
+<sc-if value="{{ isQRTab }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:8px"><input type="text" value="{{ qrVal }}" onChange="{{ setQr }}" placeholder="https://…" style="font-family:inherit;font-size:14px;padding:9px 10px;border-radius:8px;border:1px solid #444;background:#121211;color:#F5F4EC"><button onClick="{{ addQr }}" style="font-family:inherit;font-size:14px;font-weight:800;padding:9px 12px;border-radius:8px;border:none;background:#15E888;color:#0B5E37;cursor:pointer">Adicionar QR code</button></div></sc-if>
+<sc-if value="{{ isUpTab }}" hint-placeholder-val="{{ false }}"><input type="file" accept="image/*" onChange="{{ onUpload }}" style="font-family:inherit;font-size:12px;color:#C9C8BE;max-width:100%"></sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ libBtns }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.on }}" style="font-family:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px;border:1px solid #3A3A36;background:transparent;color:#F5F4EC;cursor:pointer;white-space:nowrap">+ {{ o.l }}</button></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><sc-for list="{{ libImgs }}" as="o" hint-placeholder-count="0"><button onClick="{{ o.on }}" title="{{ o.l }}" style="aspect-ratio:1/1;padding:6px;border-radius:8px;border:1px solid #3A3A36;background:#4A4A45;cursor:pointer;display:block;min-width:0"><div style="width:100%;height:100%;background:url('{{ o.src }}') center/contain no-repeat;pointer-events:none"></div></button></sc-for></div>
+</div>
+</div>
+
+<div ref="{{ colRef }}" style="position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#1A1A18;overflow:hidden">
+<div ref="{{ stageRef }}" onPointerDown="{{ stageDown }}" style="position:relative;flex:none;width:{{ dw }}px;height:{{ dh }}px;background:{{ stageBg }};box-shadow:0 10px 40px rgba(0,0,0,.45);touch-action:none;user-select:none">
+{{ art }}
+{{ guides }}
+<sc-if value="{{ box }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:{{ box.l }}px;top:{{ box.t }}px;width:{{ box.w }}px;height:{{ box.h }}px;border:1.5px solid #15E888;box-sizing:border-box;pointer-events:none"></div>
+<div style="position:absolute;left:{{ box.cx }}px;top:{{ box.rt }}px;width:1.5px;height:22px;background:#15E888;pointer-events:none"></div>
+<div onPointerDown="{{ rotDown }}" title="Girar" style="position:absolute;left:{{ box.cx }}px;top:{{ box.rt }}px;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#FBF99D;border:2px solid #121211;box-sizing:border-box;cursor:grab"></div>
+<div onPointerDown="{{ sizeDown }}" title="Redimensionar" style="position:absolute;left:{{ box.r }}px;top:{{ box.b }}px;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:3px;background:#15E888;border:2px solid #121211;box-sizing:border-box;cursor:nwse-resize"></div>
+</sc-if>
+</div>
+<span style="font-size:12px;color:#8C8B82;text-align:center;padding:0 16px">{{ resumo }}</span>
+</div>
+
+<div style="overflow:auto;padding:16px;display:flex;flex-direction:column;gap:18px;border-left:1px solid #2E2E2B">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#8C8B82">NA PEÇA</span>
+<div ref="{{ mockRef }}" style="border-radius:8px;overflow:hidden">{{ mock }}</div>
+<sc-for list="{{ pieceOps }}" as="g" hint-placeholder-count="1"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#8C8B82">{{ g.t }}</span><div style="display:flex;flex-wrap:wrap;gap:5px"><sc-for list="{{ g.ops }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.on }}" style="font-family:inherit;font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.c }};cursor:pointer;white-space:nowrap">{{ o.l }}</button></sc-for></div></div></sc-for>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px;background:#1C1C1A;border:1px solid #2E2E2B;border-radius:12px;padding:14px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#15E888">{{ painelT }}</span>
+<sc-if value="{{ hasText }}" hint-placeholder-val="{{ false }}"><textarea value="{{ curTxt }}" onChange="{{ setTxt }}" rows="3" style="font-family:inherit;font-size:15px;font-weight:600;padding:9px 10px;border-radius:8px;border:1px solid #444;background:#121211;color:#F5F4EC;resize:vertical"></textarea></sc-if>
+<sc-for list="{{ grupos }}" as="g" hint-placeholder-count="1"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#8C8B82">{{ g.t }}</span><div style="display:flex;flex-wrap:wrap;gap:5px"><sc-for list="{{ g.ops }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.on }}" style="font-family:inherit;font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.c }};cursor:pointer;white-space:nowrap">{{ o.l }}</button></sc-for></div></div></sc-for>
+<sc-for list="{{ cores }}" as="g" hint-placeholder-count="1"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#8C8B82">{{ g.t }}</span><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><sc-for list="{{ g.sws }}" as="o" hint-placeholder-count="8"><button onClick="{{ o.on }}" title="{{ o.tip }}" style="width:24px;height:24px;border-radius:50%;border:2px solid {{ o.bd }};background:{{ o.hex }};cursor:pointer;padding:0;box-sizing:border-box"></button></sc-for><input type="color" value="{{ g.v }}" onChange="{{ g.set }}" title="Outra cor" style="width:30px;height:26px;padding:0;border:1px solid #444;border-radius:6px;background:none;cursor:pointer"><sc-if value="{{ g.none }}" hint-placeholder-val="{{ false }}"><button onClick="{{ g.noneOn }}" style="font-family:inherit;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;border:1px solid {{ g.noneBd }};background:{{ g.noneBg }};color:{{ g.noneC }};cursor:pointer;white-space:nowrap">{{ g.none }}</button></sc-if></div></div></sc-for>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 14px"><sc-for list="{{ sliders }}" as="r" hint-placeholder-count="2"><label style="display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:700;color:#8C8B82"><span style="display:flex;justify-content:space-between"><span>{{ r.l }}</span><span style="color:#F5F4EC">{{ r.v }}</span></span><input type="range" min="{{ r.min }}" max="{{ r.max }}" step="{{ r.step }}" value="{{ r.v }}" onChange="{{ r.set }}"></label></sc-for></div>
+<div style="display:flex;flex-wrap:wrap;gap:5px"><sc-for list="{{ acts }}" as="o" hint-placeholder-count="0"><button onClick="{{ o.on }}" title="{{ o.tip }}" style="font-family:inherit;font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;border:1px solid {{ o.bd }};background:transparent;color:{{ o.c }};cursor:pointer;white-space:nowrap">{{ o.l }}</button></sc-for></div>
+</div>
+
+<sc-if value="{{ hasCamadas }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#8C8B82">CAMADAS</span>
+<div style="display:flex;flex-direction:column;gap:3px"><sc-for list="{{ camadas }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.on }}" style="font-family:inherit;font-size:13px;font-weight:600;padding:7px 10px;border-radius:6px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:#F5F4EC;cursor:pointer;text-align:left;display:flex;gap:8px;align-items:center;min-width:0"><span style="font-size:10px;font-weight:800;letter-spacing:.1em;color:#8C8B82;flex:none;width:44px">{{ o.k }}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">{{ o.n }}</span></button></sc-for></div>
+</div></sc-if>
+
+<div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #333;padding-top:16px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#8C8B82">EXPORTAR</span>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><sc-for list="{{ exps }}" as="o" hint-placeholder-count="6"><button onClick="{{ o.on }}" style="font-family:inherit;padding:9px 10px;border-radius:8px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.c }};cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:800">{{ o.l }}</span><span style="font-size:11px;font-weight:600;opacity:.75">{{ o.d }}</span></button></sc-for></div>
+<span style="font-size:13px;line-height:1.4;color:{{ msgC }}">{{ msg }}</span>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#8C8B82">Abrir projeto salvo (.json)<input type="file" accept=".json,application/json" onChange="{{ onOpen }}" style="font-family:inherit;font-size:12px;color:#C9C8BE;max-width:100%"></label>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const h = React.createElement;
+const I = '../img/';
+const C = { verde:'#0B5E37', vivo:'#15E888', amarelo:'#FBF99D', azul:'#0A7BE5', noite:'#0D3A85', papel:'#F5F4EC', branco:'#FFFFFF', preto:'#121211' };
+const CK = Object.keys(C);
+const PROD = { cru:'#ECE5D2', branco:'#FAFAF7', verde:'#0B5E37', noite:'#0D3A85', amarelo:'#FBF99D', preto:'#1B1B1B' };
+const SCENE = '#E6E3D6', FF = "'Bricolage Grotesque', sans-serif";
+const PECAS = {
+  cracha: { n:'Crachá', W:1000, H:1400, mm:[100,140], d:'arte inteira, frente ou verso' },
+  bolsa: { n:'Bolsa', W:1120, H:1200, mm:[280,300], prod:'cru', d:'área de estampa' },
+  caderno: { n:'Caderno', W:1000, H:1420, mm:[148,210], d:'capa A5' },
+  caneta: { n:'Caneta', W:1500, H:200, mm:[60,8], prod:'verde', d:'área de gravação' },
+  adesivo: { n:'Adesivo', W:1000, H:1000, mm:[80,80], d:'arte com linha de corte' },
+  camisa: { n:'Camisa', W:1200, H:1520, mm:[300,380], prod:'verde', d:'área de estampa' },
+  backdrop: { n:'Backdrop', W:2000, H:1250, mm:[4000,2500], d:'painel inteiro' },
+};
+const cap = (s) => s[0].toUpperCase() + s.slice(1).replace(/-/g, ' ');
+const nm = (a) => a.map(([l, f]) => [l, I + f]);
+const BRAND = nm([['Assinatura verde','wm-verde.png'],['Assinatura amarela','wm-amarelo.png'],['Assinatura branca','wm-branco.png'],['Assinatura verde-viva','wm-vivo.png'],['Assinatura azul-noite','wm-navy.png'],['Logo com ícone','st/logo-verde.png'],['Logo na faixa','logo-faixa.png'],['Ícone vivo','st/icone-verde-vivo.png']]);
+const ILN = ['cristo','cristo2','pao','congresso','capitolio','copan','masp','teatro','lapa','igreja','farol','veleiro','zakim','ponte','mapa','mao'];
+const ILL = ILN.map(n => [cap(n), I + 's/' + n + '.png']);
+const STK = ILN.map(n => [cap(n), I + 's/' + n + '-adesivo.png']);
+const REG = ['panorama','panorama-claro','panorama-noite','panorama-amanhecer','panorama-minimal','boston','boston-brasil','boston-brasil-amanhecer','nordeste','norte','sudeste','sul','centro-oeste','natureza'].map(n => [cap(n), I + 'reg/' + n + '.svg']).concat(nm([['Skyline em linha','boston-linha.png'],['Skyline Boston','st/boston-sky.png'],['Mapa em ondas','mapa-ondas.png'],['Mapa contorno','st/mapa-contorno.png']]));
+const CASAS = ['mata','chama','correnteza','vendaval'].map(n => [cap(n), I + 'times/' + n + '-mascote.png']);
+const ICO = ['estrela4','estrela5','estrela8','asterisco','burst','raios','raios8','floreio','onda-faixa','onda-linha','onda-topo','borda'].map(n => [cap(n), I + 'f/' + n + '.svg']);
+const PATS = nm([['Cobogó','f2/cobogo.svg'],['Azulejo','f2/azulejo.svg'],['Calçadão','f2/calcadao.svg'],['Fuxico','f2/fuxico.svg'],['Hachura','f2/hachura.svg'],['Alvorada','f2/alvorada.svg'],['Serrilha','f2/serrilha.svg'],['Estrelas','f/estrela4.svg'],['Estrela 8','f/estrela8.svg'],['Asteriscos','f/asterisco.svg'],['Raios','f/raios8.svg'],['Ondas','f/onda-linha.svg']]);
+const SHAPES = [['ret','Retângulo',1],['circ','Círculo',1],['pil','Pílula',.4],['los','Losango',.6],['tri','Triângulo',.9],['burst','Explosão',1],['est5','Estrela',1],['fita','Fita',.3]];
+const TXTS = [['Título', { txt:'O BRASIL EM\nPRIMEIRA PESSOA', fs:.11, wt:800, wd:85, lh:.9, ls:-.02 }], ['Subtítulo', { txt:'Brazil Conference 2027', fs:.06, wt:600, wd:100, lh:1.1, ls:0 }], ['Kicker', { txt:'HARVARD · MIT', fs:.035, wt:800, wd:100, lh:1.1, ls:.14 }], ['Texto corrido', { txt:'Escreva aqui', fs:.04, wt:400, wd:100, lh:1.25, ls:0 }]];
+const TABS = [['texto','Texto'],['marca','Marca'],['ilustracoes','Ilustrações'],['adesivos','Adesivos'],['paisagens','Paisagens'],['mascotes','Mascotes'],['icones','Ícones'],['formas','Formas'],['padroes','Padrões'],['qr','QR code'],['enviar','Enviar imagem']];
+const CORTES = ['livre','redondo','arredondado','quadrado'];
+let uid = Date.now();
+const nid = () => 'e' + (uid++).toString(36);
+const lum = (hex) => { const n = parseInt(String(hex).slice(1), 16); return (.299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255; };
+const shade = (hex, f) => '#' + [16, 8, 0].map(sf => Math.round((parseInt(hex.slice(1), 16) >> sf & 255) * f).toString(16).padStart(2, '0')).join('');
+const slug = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'camada';
+const AR = {}, UP = {}, QRC = {}, DATA = {};
+let onAR = null;
+const U = (s) => s && s.startsWith('up:') ? (UP[s.slice(3)] || '') : s;
+function ar(src) { const u = U(src); if (!u) return 1; if (AR[u] == null) { AR[u] = 0; const im = new Image(); im.onload = () => { AR[u] = (im.naturalHeight / im.naturalWidth) || 1; if (onAR) onAR(); }; im.onerror = () => { AR[u] = 1; }; im.src = u; } return AR[u] || 1; }
+const eh = (e) => e.t === 'img' ? e.w * ar(e.src) : e.t === 'ico' ? e.w * 174 / 572 : e.t === 'qr' ? e.w : e.h;
+function qrOf(txt) { if (QRC[txt]) return QRC[txt]; if (!window.qrcode) return null; try { const q = window.qrcode(0, 'M'); q.addData(txt || ' '); q.make(); const n = q.getModuleCount(); let d = ''; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) { let l = 1; while (c + l < n && q.isDark(r, c + l)) l++; d += `M${c} ${r}h${l}v1h-${l}z`; c += l - 1; } return (QRC[txt] = { n, d }); } catch (e) { return null; } }
+const toData = (url) => DATA[url] || (DATA[url] = fetch(url).then(r => r.blob()).then(b => new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(b); })));
+function star(n, r1, r2) { const p = []; for (let i = 0; i < n * 2; i++) { const a = Math.PI * i / n - Math.PI / 2, r = i % 2 ? r2 : r1; p.push((Math.cos(a) * r).toFixed(1) + ',' + (Math.sin(a) * r).toFixed(1)); } return p.join(' '); }
+const tintF = (id, c) => h('filter', { id, key: id, x: '-5%', y: '-5%', width: '110%', height: '110%', colorInterpolationFilters: 'sRGB' }, h('feFlood', { floodColor: c, result: 'f' }), h('feComposite', { in: 'f', in2: 'SourceAlpha', operator: 'in' }));
+const patDef = (id, src, s, c, x, y) => [tintF(id + 'f', c), h('pattern', { id, key: id, patternUnits: 'userSpaceOnUse', width: s, height: s, x, y }, h('image', { href: U(src), width: s, height: s, preserveAspectRatio: 'none', filter: `url(#${id}f)` }))];
+function elNode(e, idp) {
+  const id = idp + e.id, w = e.w, hh = eh(e), defs = []; let kid = null;
+  if (e.t === 'txt') {
+    const lines = String(e.up ? e.txt.toUpperCase() : e.txt).split('\n'), lh = e.fs * e.lh, y0 = -((lines.length - 1) * lh) / 2 + e.fs * .34;
+    kid = h('text', { fontFamily: FF, fontSize: e.fs, fontWeight: e.wt, letterSpacing: +(e.ls * e.fs).toFixed(2), fill: e.c, textAnchor: { left: 'start', right: 'end' }[e.al] || 'middle', style: { fontStretch: e.wd + '%', whiteSpace: 'pre', pointerEvents: 'bounding-box' } }, lines.map((l, i) => h('tspan', { key: i, x: 0, y: +(y0 + i * lh).toFixed(1) }, l || ' ')));
+  } else if (e.t === 'img') {
+    if (e.tint) defs.push(tintF(id + 'f', e.tint));
+    kid = h('image', { href: U(e.src), x: -w / 2, y: -hh / 2, width: w, height: hh, preserveAspectRatio: 'xMidYMid meet', filter: e.tint ? `url(#${id}f)` : undefined });
+  } else if (e.t === 'shape') {
+    const sc = { transform: `scale(${w / 100} ${hh / 100})`, fill: e.c };
+    kid = e.k === 'circ' ? h('ellipse', { rx: w / 2, ry: hh / 2, fill: e.c }) : e.k === 'pil' ? h('rect', { x: -w / 2, y: -hh / 2, width: w, height: hh, rx: Math.min(w, hh) / 2, fill: e.c })
+      : e.k === 'los' ? h('polygon', { points: '0,-50 50,0 0,50 -50,0', ...sc }) : e.k === 'tri' ? h('polygon', { points: '0,-50 50,50 -50,50', ...sc })
+      : e.k === 'burst' ? h('polygon', { points: star(16, 50, 42), ...sc }) : e.k === 'est5' ? h('polygon', { points: star(5, 50, 21), ...sc })
+      : e.k === 'fita' ? h('polygon', { points: '-50,-50 50,-50 44,0 50,50 -50,50 -44,0', ...sc }) : h('rect', { x: -w / 2, y: -hh / 2, width: w, height: hh, fill: e.c });
+  } else if (e.t === 'pat') {
+    defs.push(...patDef(id + 'p', e.src, e.s, e.c, -w / 2, -hh / 2));
+    kid = h('rect', { x: -w / 2, y: -hh / 2, width: w, height: hh, fill: `url(#${id}p)` });
+  } else if (e.t === 'ico') {
+    kid = h('g', { transform: `translate(${-w / 2} ${-hh / 2}) scale(${w / 572})` }, h('rect', { x: 65, width: 308, height: 174, fill: e.c1 }), h('polygon', { points: '268,87 420,0 572,87 420,174', fill: e.c2 }), h('circle', { cx: 46, cy: 87, r: 46, fill: e.c3 }));
+  } else if (e.t === 'qr') {
+    const q = qrOf(e.txt);
+    kid = h('g', null, e.bg ? h('rect', { x: -w / 2, y: -w / 2, width: w, height: w, fill: e.bg }) : null, q ? h('path', { d: q.d, fill: e.c, transform: `translate(${-w / 2} ${-w / 2}) scale(${w / (q.n + 4)}) translate(2 2)` }) : h('rect', { x: -w / 2, y: -w / 2, width: w, height: w, fill: e.c, opacity: .3 }));
+  }
+  return h('g', { key: e.id, id, 'data-id': e.id, 'data-n': e.t === 'txt' ? e.txt.split('\n')[0].slice(0, 24) : e.n, transform: `translate(${e.x} ${e.y}) rotate(${e.rot || 0})`, opacity: e.o < 1 ? e.o : undefined }, defs.length ? h('defs', null, defs) : null, kid);
+}
+function artKids(doc, P, idp) {
+  const { W, H } = P, b = doc.bg || {}, defs = [], cut = doc.corte;
+  if (cut === 'redondo') defs.push(h('clipPath', { id: idp + 'cut', key: 'c' }, h('circle', { cx: W / 2, cy: H / 2, r: Math.min(W, H) / 2 })));
+  if (cut === 'arredondado') defs.push(h('clipPath', { id: idp + 'cut', key: 'c' }, h('rect', { width: W, height: H, rx: W * .14 })));
+  const clip = defs.length ? `url(#${idp}cut)` : undefined;
+  if (b.pat) defs.push(...patDef(idp + 'bgp', b.pat, b.ps || 160, b.pc || C.vivo, 0, 0));
+  return [defs.length ? h('defs', { key: 'd' }, defs) : null,
+    h('g', { key: 'a', clipPath: clip }, h('g', { id: idp + 'fundo', key: 'f' }, b.c ? h('rect', { width: W, height: H, fill: b.c }) : null, b.pat ? h('rect', { width: W, height: H, fill: `url(#${idp}bgp)`, opacity: b.po == null ? .3 : b.po }) : null), doc.els.map(e => elNode(e, idp)))];
+}
+function mockNode(doc, P, pk, idp) {
+  const pc = PROD[doc.prod] || PROD.cru, sh = idp + 'sh', S = { filter: `url(#${sh})` }, G = '#B9B6A8';
+  const art = (x, y, w, clip, extra) => h('g', { clipPath: clip ? `url(#${clip})` : undefined, ...extra }, h('svg', { x, y, width: w, height: w * P.H / P.W, viewBox: `0 0 ${P.W} ${P.H}`, overflow: 'hidden' }, artKids(doc, P, idp)));
+  const defs = [h('filter', { id: sh, key: 'sh', x: '-20%', y: '-20%', width: '140%', height: '150%' }, h('feDropShadow', { dx: 0, dy: 16, stdDeviation: 16, floodOpacity: .25 }))];
+  let k = [];
+  if (pk === 'cracha') {
+    defs.push(h('clipPath', { id: idp + 'cc', key: 'cc' }, h('rect', { x: 250, y: 200, width: 500, height: 700, rx: 26 })));
+    k = [h('rect', { x: 440, y: 0, width: 120, height: 175, fill: C.verde }), h('rect', { x: 465, y: 150, width: 70, height: 62, rx: 14, fill: 'none', stroke: G, strokeWidth: 12 }), h('rect', { x: 250, y: 200, width: 500, height: 700, rx: 26, fill: C.papel, ...S }), art(250, 200, 500, idp + 'cc'), h('rect', { x: 460, y: 222, width: 80, height: 20, rx: 10, fill: SCENE })];
+  } else if (pk === 'bolsa') {
+    k = [h('path', { d: 'M360 340V230A140 140 0 0 1 640 230V340', fill: 'none', stroke: shade(pc, .9), strokeWidth: 32 }), h('rect', { x: 180, y: 310, width: 640, height: 620, fill: pc, ...S }), art(276, 380, 448)];
+  } else if (pk === 'caderno') {
+    const bg = (doc.bg || {}).c || C.papel;
+    defs.push(h('clipPath', { id: idp + 'cc', key: 'cc' }, h('rect', { x: 220, y: 102, width: 560, height: 795, rx: 14 })));
+    k = [h('rect', { x: 220, y: 102, width: 560, height: 795, rx: 14, fill: C.papel, ...S }), art(220, 102, 560, idp + 'cc'), h('rect', { x: 220, y: 102, width: 18, height: 795, fill: '#000', opacity: .15 }), h('rect', { x: 716, y: 102, width: 14, height: 795, fill: lum(bg) > .6 ? C.verde : C.amarelo })];
+  } else if (pk === 'caneta') {
+    k = [h('text', { x: 60, y: 178, fontFamily: FF, fontSize: 22, fontWeight: 600, fill: '#6B6A62' }, 'Área de gravação ampliada'), h('rect', { x: 60, y: 200, width: 880, height: 150, rx: 10, fill: pc, ...S }), art(80, 219, 840),
+      h('g', S, h('polygon', { points: '70,620 130,598 130,642', fill: G }), h('rect', { x: 130, y: 590, width: 130, height: 60, fill: shade(pc, .8) }), h('rect', { x: 260, y: 590, width: 540, height: 60, fill: pc }), h('rect', { x: 800, y: 587, width: 12, height: 66, fill: G }), h('rect', { x: 812, y: 590, width: 120, height: 60, rx: 30, fill: pc }), h('rect', { x: 812, y: 590, width: 40, height: 60, fill: pc }), h('rect', { x: 812, y: 570, width: 100, height: 12, rx: 4, fill: G })), art(335, 594, 390)];
+  } else if (pk === 'adesivo') {
+    const cut = doc.corte || 'livre', R = { transform: 'rotate(-6 500 500)' };
+    if (cut === 'livre') { defs.push(h('filter', { id: idp + 'die', key: 'die', x: '-20%', y: '-20%', width: '140%', height: '150%' }, h('feMorphology', { in: 'SourceAlpha', operator: 'dilate', radius: 14, result: 'm' }), h('feFlood', { floodColor: '#FFFFFF' }), h('feComposite', { in2: 'm', operator: 'in', result: 'o' }), h('feDropShadow', { in: 'o', dx: 0, dy: 14, stdDeviation: 14, floodOpacity: .28, result: 's' }), h('feMerge', null, h('feMergeNode', { in: 's' }), h('feMergeNode', { in: 'SourceGraphic' })))); k = [art(200, 200, 600, null, { ...R, filter: `url(#${idp}die)` })]; }
+    else k = [h('g', R, cut === 'redondo' ? h('circle', { cx: 500, cy: 500, r: 330, fill: '#FFF', ...S }) : h('rect', { x: 170, y: 170, width: 660, height: 660, rx: cut === 'arredondado' ? 112 : 0, fill: '#FFF', ...S }), art(200, 200, 600))];
+  } else if (pk === 'camisa') {
+    k = [h('polygon', { points: '349,90 416,132 584,132 651,90 920,208 853,376 752,342 752,930 248,930 248,342 147,376 80,208', fill: pc, ...S }), h('path', { d: 'M349 90L416 132H584L651 90Q500 215 349 90Z', fill: '#000', opacity: .16 }), art(335, 262, 330)];
+  } else {
+    k = [h('rect', { y: 760, width: 1000, height: 240, fill: '#D5D1C1' }), h('rect', { x: 150, y: 716, width: 40, height: 56, fill: '#8C8B82' }), h('rect', { x: 810, y: 716, width: 40, height: 56, fill: '#8C8B82' }), h('rect', { x: 100, y: 216, width: 800, height: 500, fill: C.papel, ...S }), art(100, 216, 800), h('circle', { cx: 880, cy: 462, r: 24, fill: '#121211', opacity: .8 }), h('rect', { x: 856, y: 492, width: 48, height: 300, rx: 22, fill: '#121211', opacity: .8 })];
+  }
+  return h('svg', { viewBox: '0 0 1000 1000', style: { width: '100%', display: 'block' } }, h('rect', { width: 1000, height: 1000, fill: SCENE }), h('defs', null, defs), ...k);
+}
+const WM = (c) => I + 'wm-' + c + '.png';
+const T = (txt, x, y, fs, c, o) => ({ t: 'txt', n: 'Texto', txt, x, y, fs, c, wt: 800, wd: 100, lh: .9, ls: -.02, al: 'center', up: false, ...o });
+const IM = (n, src, x, y, w, o) => ({ t: 'img', n, src, x, y, w, tint: null, ...o });
+const SH = (k, x, y, w, hh, c, o) => ({ t: 'shape', n: 'Forma', k, x, y, w, h: hh, c, ...o });
+const PT = (f, x, y, w, hh, c, s, o) => ({ t: 'pat', n: 'Padrão', src: I + f, x, y, w, h: hh, c, s, ...o });
+const IC = (x, y, w, c1, c2, c3) => ({ t: 'ico', n: 'Ícone BC', x, y, w, c1, c2, c3 });
+const TEMA = 'O BRASIL\nEM PRIMEIRA\nPESSOA', L = { al: 'left' };
+const crachaT = (cat, bg, fg, wm, nome, cargo) => ({ bg: { c: C.papel }, els: [SH('ret', 500, 182, 1000, 364, bg), PT('f2/cobogo.svg', 500, 182, 1000, 364, fg, 140, { o: .2 }), IM('Assinatura', WM(wm), 340, 296, 520), T('2027', 870, 296, 64, fg), T(nome, 80, 770, 170, C.verde, L), T(cargo, 80, 1010, 54, C.noite, { al: 'left', wt: 600, ls: 0 }), SH('ret', 500, 1295, 1000, 210, bg), T(cat, 500, 1295, 70, fg, { ls: .14 })] });
+const MODELOS = {
+  cracha: () => [['Participante', crachaT('PARTICIPANTE', C.vivo, C.noite, 'navy', 'MARINA\nALVES', 'Harvard Kennedy School')], ['Organização', crachaT('ORGANIZAÇÃO', C.verde, C.amarelo, 'amarelo', 'CAIO\nRIBEIRO', 'Time de Design')], ['Palestrante', crachaT('PALESTRANTE', C.azul, C.branco, 'branco', 'HELENA\nPRADO', 'Painel de Economia')],
+    ['Verso com QR', { bg: { c: C.verde, pat: I + 'f/estrela8.svg', pc: '#1A8A52', ps: 120, po: .5 }, els: [T(TEMA, 80, 400, 170, C.amarelo, { al: 'left', wd: 75 }), { t: 'qr', n: 'QR code', txt: 'https://brazilconference.org', x: 230, y: 960, w: 300, c: C.verde, bg: C.papel }, T('Agenda, mapa\ne painéis\nno celular', 430, 960, 52, C.papel, { al: 'left', wt: 600, lh: 1.15, ls: 0 }), IM('Assinatura', WM('amarelo'), 340, 1280, 520)] }]],
+  bolsa: () => [['Logo no cru', { prod: 'cru', els: [IC(560, 480, 760, C.verde, C.vivo, C.azul), IM('Assinatura', WM('verde'), 560, 740, 820)] }], ['Tema no verde', { prod: 'verde', els: [T(TEMA, 60, 420, 200, C.amarelo, { al: 'left', wd: 75, lh: .88 }), IM('Assinatura', WM('amarelo'), 340, 1090, 560)] }],
+    ['Brasil e Boston', { prod: 'cru', els: [IM('Cristo', I + 's/cristo-adesivo.png', 300, 300, 480, { rot: -8 }), IM('Zakim', I + 's/zakim-adesivo.png', 810, 330, 520, { rot: 6 }), IM('Mapa', I + 's/mapa-adesivo.png', 310, 870, 440, { rot: 8 }), IM('Pão de Açúcar', I + 's/pao-adesivo.png', 800, 880, 500, { rot: -5 })] }]],
+  caderno: () => [['Alvorada', { bg: { c: C.verde, pat: I + 'f2/alvorada.svg', pc: '#1A8A52', ps: 250, po: 1 }, els: [SH('ret', 330, 1280, 560, 160, C.verde), IM('Assinatura', WM('amarelo'), 330, 1280, 440)] }], ['BC27 gigante', { bg: { c: C.amarelo }, els: [T('BC\n27', 80, 430, 480, C.verde, { al: 'left', lh: .8, ls: -.05 }), IC(290, 1290, 400, C.verde, C.vivo, C.azul)] }],
+    ['Skyline', { bg: { c: C.noite }, els: [IM('Skyline em linha', I + 'boston-linha.png', 300, 820, 2700), T('O Brasil\nem primeira\npessoa', 90, 250, 100, C.amarelo, { al: 'left', lh: .95 }), IM('Assinatura', WM('amarelo'), 330, 1310, 480)] }]],
+  caneta: () => [['Assinatura', { prod: 'verde', els: [IM('Assinatura', WM('amarelo'), 750, 100, 1100)] }], ['Tema', { prod: 'amarelo', els: [T('O BRASIL EM PRIMEIRA PESSOA', 750, 100, 88, C.verde, { wd: 75, ls: .04 })] }], ['Ícone e nome', { prod: 'branco', els: [IC(190, 100, 330, C.verde, C.vivo, C.azul), T('BRAZIL CONFERENCE 2027', 900, 100, 74, C.verde, { ls: .08 })] }]],
+  adesivo: () => [['Brasil com S', { corte: 'livre', els: [SH('burst', 500, 500, 920, 920, C.noite), T('BRASIL\nCOM S', 500, 500, 190, C.amarelo, { rot: -6 })] }], ['Selo BC27', { corte: 'redondo', bg: { c: C.verde, pat: I + 'f2/cobogo.svg', pc: '#1A8A52', ps: 130, po: 1 }, els: [SH('circ', 500, 500, 640, 640, C.amarelo), T('BC27', 500, 470, 210, C.verde), T('HARVARD · MIT', 500, 630, 50, C.verde, { wt: 700, ls: .14 })] }],
+    ['Cristo', { corte: 'arredondado', bg: { c: C.amarelo }, els: [IM('Cristo', I + 's/cristo.png', 500, 590, 700), T('BRAZIL CONFERENCE', 500, 130, 62, C.verde, { ls: .12 })] }]],
+  camisa: () => [['Logo no peito', { prod: 'verde', els: [IC(890, 150, 380, C.vivo, C.amarelo, C.azul)] }], ['Costas com tema', { prod: 'verde', els: [T(TEMA, 100, 420, 225, C.amarelo, { al: 'left', wd: 75, lh: .88 }), IM('Assinatura', WM('amarelo'), 460, 890, 720)] }], ['Staff', { prod: 'noite', els: [T('STAFF', 600, 360, 340, C.amarelo), IC(600, 660, 500, C.vivo, C.amarelo, C.azul)] }],
+    ['Brasil com S', { prod: 'branco', els: [T('BRASIL', 100, 300, 300, C.verde, { al: 'left', ls: -.04 }), T('COM S', 100, 560, 300, C.azul, { al: 'left', ls: -.04 }), IC(380, 830, 560, C.verde, C.vivo, C.azul)] }]],
+  backdrop: () => { const g = []; for (let y = 0; y < 4; y++) for (let x = 0; x < 5; x++) g.push((x + y) % 2 ? IM('Assinatura', WM('amarelo'), 200 + x * 400, 156 + y * 312, 290) : IC(200 + x * 400, 156 + y * 312, 230, C.vivo, C.amarelo, C.azul));
+    return [['Foto e imprensa', { bg: { c: C.verde }, els: g }], ['Palco', { bg: { c: C.verde }, els: [SH('ret', 1700, 625, 600, 1250, C.amarelo), PT('f2/alvorada.svg', 1700, 625, 600, 1250, C.verde, 200), T(TEMA, 120, 390, 215, C.amarelo, { al: 'left', lh: .86, ls: -.04 }), T('HARVARD · MIT · BOSTON 2027', 120, 950, 40, C.vivo, { al: 'left', wt: 600, ls: .16 }), IC(270, 1090, 300, C.vivo, C.amarelo, C.azul), IM('Assinatura', WM('amarelo'), 740, 1090, 540)] }]]; },
+};
+const inst = (pk, d) => ({ prod: d.prod || PECAS[pk].prod || null, corte: d.corte || null, bg: d.bg || {}, els: d.els.map(e => ({ id: nid(), rot: 0, o: 1, ...e })) });
+const blank = (pk) => ({ prod: PECAS[pk].prod || null, corte: pk === 'adesivo' ? 'redondo' : null, bg: PECAS[pk].prod ? {} : { c: pk === 'adesivo' ? C.verde : C.papel }, els: [] });
+const TC = {};
+const tpls = (pk) => TC[pk] || (TC[pk] = [{ n: 'Do zero', doc: blank(pk) }].concat(MODELOS[pk]().map(([n, d]) => ({ n, doc: inst(pk, d) }))));
+const docOf = (s) => s.docs[s.peca] || tpls(s.peca)[1].doc;
+const KEY = 'bc27-merch', UKEY = 'bc27-merch-uploads';
+const CHECK = 'repeating-conic-gradient(#2A2A28 0% 25%,#1F1F1D 0% 50%) 0 0/20px 20px';
+
+class Component extends DCLogic {
+  state = this.load();
+  stageRef = React.createRef(); colRef = React.createRef(); mockRef = React.createRef();
+  hist = []; fut = [];
+  load() {
+    const st = { peca: 'cracha', docs: {}, sel: null, tab: 'texto', qr: 'https://brazilconference.org', guias: true, msg: '', busy: false, box: null };
+    try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.docs) { st.peca = PECAS[j.peca] ? j.peca : 'cracha'; st.docs = j.docs; } Object.assign(UP, JSON.parse(localStorage.getItem(UKEY) || '{}')); } catch (e) {}
+    return st;
+  }
+  componentDidMount() {
+    onAR = () => this.forceUpdate();
+    const c = this.colRef.current; if (c) { this.ro = new ResizeObserver(([e]) => { const w = Math.floor(e.contentRect.width), hh = Math.floor(e.contentRect.height); if (w !== this.state.cw || hh !== this.state.ch) this.setState({ cw: w, ch: hh }); }); this.ro.observe(c); }
+    this.onKey = (e) => { const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return; const s = this.state, mod = e.ctrlKey || e.metaKey;
+      if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? this.redo() : this.undo(); }
+      else if (mod && e.key.toLowerCase() === 'd' && s.sel) { e.preventDefault(); this.dup(); }
+      else if ((e.key === 'Delete' || e.key === 'Backspace') && s.sel) { e.preventDefault(); this.del(); }
+      else if (e.key === 'Escape') this.setState({ sel: null });
+      else if (/^Arrow/.test(e.key) && s.sel) { e.preventDefault(); const n = e.shiftKey ? 25 : 5, dx = e.key === 'ArrowLeft' ? -n : e.key === 'ArrowRight' ? n : 0, dy = e.key === 'ArrowUp' ? -n : e.key === 'ArrowDown' ? n : 0; this.set(d => { const x = d.els.find(q => q.id === s.sel); if (x) { x.x += dx; x.y += dy; } }, 'nudge'); } };
+    window.addEventListener('keydown', this.onKey);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.measure());
+    this.measure();
+  }
+  componentWillUnmount() { if (this.ro) this.ro.disconnect(); window.removeEventListener('keydown', this.onKey); onAR = null; }
+  componentDidUpdate() { try { localStorage.setItem(KEY, JSON.stringify({ peca: this.state.peca, docs: this.state.docs })); } catch (e) {} this.measure(); }
+  measure() {
+    const st = this.stageRef.current, s = this.state; let box = null;
+    if (st && s.sel) { const g = st.querySelector('[data-id="' + s.sel + '"]'); if (g) { const a = g.getBoundingClientRect(), b = st.getBoundingClientRect(); const l = a.left - b.left - 3, t = a.top - b.top - 3, w = a.width + 6, hh = a.height + 6; box = { l, t, w, h: hh, r: l + w, b: t + hh, cx: l + w / 2, rt: t - 22 }; } }
+    const k = box ? [box.l, box.t, box.w, box.h].map(Math.round).join() : '';
+    if (k !== this.boxK) { this.boxK = k; this.setState({ box }); }
+  }
+  snap(key) { const now = Date.now(); if (key && key === this.lk && now - this.lt < 900) { this.lt = now; return; } this.lk = key; this.lt = now; this.hist.push(JSON.stringify({ p: this.state.peca, d: docOf(this.state) })); if (this.hist.length > 60) this.hist.shift(); this.fut = []; }
+  set(fn, key) { this.snap(key); this.setState(s => { const d = JSON.parse(JSON.stringify(docOf(s))); const r = fn(d) || {}; return { docs: { ...s.docs, [s.peca]: d }, msg: '', ...r }; }); }
+  swap(from, to) { const raw = from.pop(); if (!raw) return; const j = JSON.parse(raw); to.push(JSON.stringify({ p: j.p, d: docOf({ ...this.state, peca: j.p }) })); this.lk = null; this.setState(s => ({ peca: j.p, docs: { ...s.docs, [j.p]: j.d }, sel: null, msg: '' })); }
+  undo() { this.swap(this.hist, this.fut); }
+  redo() { this.swap(this.fut, this.hist); }
+  upEl(patch, key) { const id = this.state.sel; this.set(d => { const e = d.els.find(x => x.id === id); if (e) Object.assign(e, patch); }, key); }
+  add(e) { const P = PECAS[this.state.peca], id = nid(); this.set(d => { d.els.push({ id, x: P.W / 2, y: P.H / 2, rot: 0, o: 1, ...e }); return { sel: id }; }); }
+  del() { const id = this.state.sel; this.set(d => { d.els = d.els.filter(x => x.id !== id); return { sel: null }; }); }
+  dup() { const id = this.state.sel, n = nid(); this.set(d => { const e = d.els.find(x => x.id === id); if (!e) return; d.els.push({ ...e, id: n, x: e.x + 30, y: e.y + 30 }); return { sel: n }; }); }
+  order(dir) { const id = this.state.sel; this.set(d => { const i = d.els.findIndex(x => x.id === id), j = dir === 'top' ? d.els.length - 1 : dir === 'bottom' ? 0 : i + dir; if (i < 0 || j < 0 || j >= d.els.length) return; const [e] = d.els.splice(i, 1); d.els.splice(j, 0, e); }); }
+  applyTpl(i) { const pk = this.state.peca; this.set(d => { const t = JSON.parse(JSON.stringify(tpls(pk)[i].doc)); t.els.forEach(e => { e.id = nid(); }); Object.keys(d).forEach(k => delete d[k]); Object.assign(d, t); return { sel: null }; }); }
+  drag(ev, id, mode) {
+    const e0 = docOf(this.state).els.find(x => x.id === id); if (!e0) return;
+    const r = this.stageRef.current.getBoundingClientRect(), P = PECAS[this.state.peca], k = r.width / P.W;
+    const cx = r.left + e0.x * k, cy = r.top + e0.y * k, sx = ev.clientX, sy = ev.clientY, d0 = Math.hypot(sx - cx, sy - cy) || 1;
+    let first = true;
+    const move = (m) => {
+      if (first) { if (Math.hypot(m.clientX - sx, m.clientY - sy) < 3) return; this.snap(); first = false; }
+      let p;
+      if (mode === 'move') { let x = e0.x + (m.clientX - sx) / k, y = e0.y + (m.clientY - sy) / k; if (Math.abs(x - P.W / 2) < 7 / k) x = P.W / 2; if (Math.abs(y - P.H / 2) < 7 / k) y = P.H / 2; p = { x: Math.round(x), y: Math.round(y) }; }
+      else if (mode === 'size') { const f = Math.max(.05, Math.hypot(m.clientX - cx, m.clientY - cy) / d0); p = e0.t === 'txt' ? { fs: Math.max(6, Math.round(e0.fs * f)) } : { w: Math.max(10, Math.round(e0.w * f)) }; if (e0.h) p.h = Math.max(10, Math.round(e0.h * f)); }
+      else { let a = Math.round(Math.atan2(m.clientY - cy, m.clientX - cx) * 180 / Math.PI + 90); if (a > 180) a -= 360; for (const t of [0, 90, -90, 180]) if (Math.abs(a - t) < 4) a = t; p = { rot: a }; }
+      this.setState(s => { const d = docOf(s); return { docs: { ...s.docs, [s.peca]: { ...d, els: d.els.map(x => x.id === id ? { ...x, ...p } : x) } } }; });
+    };
+    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+  }
+  stageDown(ev) {
+    if (ev.button) return;
+    const g = ev.target.closest ? ev.target.closest('[data-id]') : null;
+    if (!g) { if (this.state.sel) this.setState({ sel: null }); return; }
+    const id = g.getAttribute('data-id'); ev.preventDefault();
+    if (id !== this.state.sel) this.setState({ sel: id });
+    this.drag(ev, id, 'move');
+  }
+  upload(ev) {
+    const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (!f) return;
+    const fr = new FileReader();
+    fr.onload = () => { const done = (data) => { const key = 'u' + Date.now().toString(36); UP[key] = data; try { localStorage.setItem(UKEY, JSON.stringify(UP)); } catch (e) {} const P = PECAS[this.state.peca]; this.add({ t: 'img', n: f.name.replace(/\.[^.]+$/, '').slice(0, 24) || 'Imagem', src: 'up:' + key, w: Math.round(Math.min(P.W, P.H * 2.2) * .5), tint: null }); };
+      if (/svg/.test(f.type)) return done(fr.result);
+      const im = new Image(); im.onload = () => { const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas'); cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); done(cv.toDataURL('image/webp', .9)); }; im.onerror = () => this.setState({ msg: 'Não deu para ler essa imagem.' }); im.src = fr.result; };
+    fr.readAsDataURL(f);
+  }
+  open(ev) {
+    const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (!f) return;
+    f.text().then(t => { const j = JSON.parse(t); if (j.app !== 'bc27-merch' || !PECAS[j.peca] || !j.doc) throw new Error('arquivo de outro tipo'); Object.assign(UP, j.uploads || {}); try { localStorage.setItem(UKEY, JSON.stringify(UP)); } catch (e) {} this.snap(); this.setState(s => ({ peca: j.peca, docs: { ...s.docs, [j.peca]: j.doc }, sel: null, msg: 'Projeto aberto: ' + PECAS[j.peca].n })); }).catch(e => this.setState({ msg: 'Não deu para abrir: ' + (e.message || e) }));
+  }
+  async fontCss() {
+    if (this.fc != null) return this.fc; let css = '';
+    try { for (const l of document.querySelectorAll('link[href*="fonts.googleapis"], link[href*="fonts.css"]')) { const t = await (await fetch(l.href)).text(); let blocks = t.split('/*').filter(b => /^\s*latin(-ext)?\s*\*\//.test(b)).map(b => b.replace(/^[^*]*\*\//, '')).filter(b => /Bricolage/.test(b)); if (!blocks.length) blocks = [t];
+      for (let b of blocks) { for (const m of [...b.matchAll(/url\(([^)]+)\)/g)]) { const u = new URL(m[1].replace(/["']/g, ''), l.href).href; b = b.split(m[1]).join('"' + await toData(u) + '"'); } css += b; } } } catch (e) { css = ''; }
+    return (this.fc = css);
+  }
+  async svgText(node, w, hh, edit) {
+    const c = node.cloneNode(true); c.removeAttribute('style'); c.removeAttribute('data-art'); c.setAttribute('width', w); c.setAttribute('height', hh);
+    c.setAttributeNS('http://www.w3.org/2000/xmlns/', 'xmlns:xlink', 'http://www.w3.org/1999/xlink');
+    if (edit) edit(c);
+    for (const im of c.querySelectorAll('image')) { const u = im.getAttribute('href'); if (!u) continue; const d = u.startsWith('data:') ? u : await toData(new URL(u, location.href).href); im.removeAttribute('href'); im.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', d); }
+    const st = document.createElementNS('http://www.w3.org/2000/svg', 'style'); st.textContent = await this.fontCss(); c.insertBefore(st, c.firstChild);
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(c);
+  }
+  async raster(svg, w, hh, bg) {
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    try { const im = new Image(); im.src = url; await im.decode(); const cv = document.createElement('canvas'); cv.width = w; cv.height = hh; const x = cv.getContext('2d'); if (bg) { x.fillStyle = bg; x.fillRect(0, 0, w, hh); } x.drawImage(im, 0, 0, w, hh); return cv; } finally { URL.revokeObjectURL(url); }
+  }
+  async exp(kind) {
+    const s = this.state; if (s.busy) return;
+    const pk = s.peca, P = PECAS[pk], doc = docOf(s), name = 'bc27-merch-' + pk, [mw, mh] = P.mm;
+    const art = this.stageRef.current.querySelector('svg[data-art]'), mk = this.mockRef.current.querySelector('svg');
+    const kp = 3000 / Math.max(P.W, P.H), pw = Math.round(P.W * kp), ph = Math.round(P.H * kp);
+    this.setState({ busy: true, msg: 'Gerando…' });
+    await new Promise(r => setTimeout(r, 50));
+    try {
+      const blobOf = (cv, t, q) => new Promise(r => cv.toBlob(r, t, q));
+      const named = (c) => c.querySelectorAll('[data-id]').forEach((g, i) => { g.id = String(i + 1).padStart(2, '0') + '-' + slug(g.getAttribute('data-n')); });
+      const svg = async () => new Blob([await this.svgText(art, mw + 'mm', mh + 'mm', named)], { type: 'image/svg+xml' });
+      const cvOf = async (edit) => this.raster(await this.svgText(art, pw, ph, edit), pw, ph);
+      const png = async (edit) => blobOf(await cvOf(edit), 'image/png');
+      const pdf = async () => { const J = window.jspdf && window.jspdf.jsPDF; if (!J) throw new Error('gerador de PDF não carregou. Recarregue a página.'); const d = new J({ unit: 'mm', format: [mw, mh], orientation: mw > mh ? 'l' : 'p', compress: true }); d.addImage((await cvOf()).toDataURL('image/png'), 'PNG', 0, 0, mw, mh); return d.output('blob'); };
+      const jpg = async () => blobOf(await this.raster(await this.svgText(mk, 2000, 2000), 2000, 2000, SCENE), 'image/jpeg', .93);
+      const proj = () => new Blob([JSON.stringify({ app: 'bc27-merch', v: 1, peca: pk, doc, uploads: Object.fromEntries(doc.els.filter(e => e.src && e.src.startsWith('up:')).map(e => [e.src.slice(3), UP[e.src.slice(3)]])) }, null, 1)], { type: 'application/json' });
+      let blob, file;
+      if (kind === 'svg') { blob = await svg(); file = name + '.svg'; }
+      else if (kind === 'pdf') { blob = await pdf(); file = name + '.pdf'; }
+      else if (kind === 'png') { blob = await png(); file = name + '.png'; }
+      else if (kind === 'jpg') { blob = await jpg(); file = name + '-mockup.jpg'; }
+      else if (kind === 'json') { blob = proj(); file = name + '-projeto.json'; }
+      else {
+        if (!window.JSZip) throw new Error('compactador não carregou. Recarregue a página.');
+        const zip = new JSZip(); zip.file(name + '.svg', await svg()); zip.file(name + '.pdf', await pdf()); zip.file(name + '.png', await png()); zip.file(name + '-mockup.jpg', await jpg()); zip.file(name + '-projeto.json', proj());
+        const only = (id) => (c) => { c.querySelectorAll('[data-id]').forEach(g => { if (g.getAttribute('data-id') !== id) g.remove(); }); if (id) { const f = c.querySelector('[id$="fundo"]'); if (f) f.remove(); } };
+        zip.file('camadas/00-fundo.png', await png(only(null)));
+        for (let i = 0; i < doc.els.length; i++) { const e = doc.els[i]; this.setState({ msg: `Separando camadas… ${i + 1}/${doc.els.length}` }); zip.file('camadas/' + String(i + 1).padStart(2, '0') + '-' + slug(e.t === 'txt' ? e.txt.split('\n')[0].slice(0, 24) : e.n) + '.png', await png(only(e.id))); }
+        zip.file('LEIA-ME.txt', `BC27 · Merch · ${P.n}\nTamanho da arte: ${mw} × ${mh} mm (${P.d}).\n\n${name}.svg — vetor em camadas, um grupo por elemento, texto editável. Abra no Illustrator, Figma, Inkscape ou Affinity. Instale a fonte Bricolage Grotesque para editar os textos.\n${name}.pdf — arte no tamanho real, para a gráfica.\n${name}.png — arte com fundo transparente, ${pw} × ${ph} px.\n${name}-mockup.jpg — a arte aplicada na peça, para apresentar.\ncamadas/ — cada elemento em um PNG do tamanho da arte; empilhe na ordem dos números.\n${name}-projeto.json — reabra no BC Studio › Merch para continuar editando.\n`);
+        blob = await zip.generateAsync({ type: 'blob' }); file = name + '-pacote.zip';
+      }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+      this.setState({ busy: false, msg: 'Pronto: ' + file });
+    } catch (e) { console.error(e); this.setState({ busy: false, msg: 'Erro: ' + (e.message || e) }); }
+  }
+  renderVals() {
+    const s = this.state, pk = s.peca, P = PECAS[pk], doc = docOf(s), cur = doc.els.find(e => e.id === s.sel) || null, b = doc.bg || {};
+    const chip = (on, l, fn, tip) => ({ l, on: fn, tip: tip || l, bg: on ? '#F5F4EC' : 'transparent', c: on ? '#121211' : '#F5F4EC', bd: on ? '#F5F4EC' : '#3A3A36' });
+    const colors = (t, v, fn, none) => ({ t, sws: CK.map(k => ({ hex: C[k], tip: k, on: () => fn(C[k]), bd: v && String(v).toUpperCase() === C[k] ? '#15E888' : '#55554F' })), v: /^#[0-9a-f]{6}$/i.test(v || '') ? v : '#ffffff', set: (e) => fn(e.target.value.toUpperCase()), none: none ? none[0] : false, noneOn: none ? none[1] : null, noneBg: v ? 'transparent' : '#F5F4EC', noneC: v ? '#F5F4EC' : '#121211', noneBd: v ? '#3A3A36' : '#F5F4EC' });
+    const k = Math.max(.05, Math.min(((s.cw || 600) - 56) / P.W, ((s.ch || 640) - 84) / P.H, 1.2)), base = Math.min(P.W, P.H * 2.2);
+    const ground = b.c || (P.prod ? PROD[doc.prod] || PROD.cru : C.papel), ink = lum(ground) < .5 ? C.amarelo : C.verde;
+    const addImg = (l, src, o) => () => this.add({ t: 'img', n: l, src, w: Math.round(base * .4), tint: null, ...o });
+    const lib = (a, o) => a.map(([l, src]) => ({ l, src, on: addImg(l, src, o) }));
+    let libBtns = [], libImgs = [], libHint = '';
+    if (s.tab === 'texto') { libBtns = TXTS.map(([l, o]) => ({ l, on: () => this.add({ t: 'txt', n: 'Texto', al: 'center', up: false, c: ink, ...o, fs: Math.round(o.fs * base) }) })); libHint = 'Bricolage Grotesque. Use Enter para quebrar a linha.'; }
+    else if (s.tab === 'marca') { libImgs = [{ l: 'Ícone BC (vetor, 3 cores editáveis)', src: I + 'st/icone-verde.png', on: () => this.add({ t: 'ico', n: 'Ícone BC', w: Math.round(base * .4), c1: lum(ground) < .5 ? C.vivo : C.verde, c2: lum(ground) < .5 ? C.amarelo : C.vivo, c3: C.azul }) }].concat(lib(BRAND)); libHint = 'O primeiro é o ícone em vetor, com as três cores editáveis.'; }
+    else if (s.tab === 'ilustracoes') libImgs = lib(ILL);
+    else if (s.tab === 'adesivos') libImgs = lib(STK);
+    else if (s.tab === 'paisagens') libImgs = lib(REG, { w: Math.round(base * .9) });
+    else if (s.tab === 'mascotes') libImgs = lib(CASAS);
+    else if (s.tab === 'icones') { libImgs = lib(ICO, { tint: ink, w: Math.round(base * .25) }); libHint = 'Entram na cor do texto. Troque em “Cor única”.'; }
+    else if (s.tab === 'formas') libBtns = SHAPES.map(([kk, l, r]) => ({ l, on: () => this.add({ t: 'shape', n: l, k: kk, w: Math.round(base * .3), h: Math.round(base * .3 * r), c: ink }) }));
+    else if (s.tab === 'padroes') { libBtns = PATS.map(([l, src]) => ({ l, on: () => this.add({ t: 'pat', n: 'Padrão ' + l, src, w: Math.round(P.W * .5), h: Math.round(P.H * .5), s: Math.round(base * .14), c: ink }) })); libHint = 'Cria uma área com padrão. Para o fundo inteiro, clique fora dos elementos e use “Fundo da arte”.'; }
+    else if (s.tab === 'qr') libHint = window.qrcode ? 'Cole o link. O código é vetor e sai nítido em qualquer tamanho.' : 'O gerador de QR ainda não carregou. Recarregue a página.';
+    else if (s.tab === 'enviar') { libImgs = Object.keys(UP).map(key => ({ l: 'Imagem enviada', src: UP[key], on: addImg('Imagem enviada', 'up:' + key, { w: Math.round(base * .5) }) })); libHint = 'PNG, JPG, SVG ou WebP. As imagens ficam salvas neste navegador.'; }
+    let painelT = 'FUNDO DA ARTE', grupos = [], cores = [], sliders = [], acts = [], hasText = false, curTxt = '';
+    const sl = (l, key, min, max, step) => ({ l, min, max, step, v: cur[key], set: (ev) => this.upEl({ [key]: +ev.target.value }, 'sl' + key) });
+    const col = (t, key, none) => colors(t, cur[key], (c) => this.upEl({ [key]: c }, 'c' + key), none ? [none, () => this.upEl({ [key]: null })] : null);
+    if (cur) {
+      const big = Math.max(P.W, P.H) * 1.6;
+      painelT = ({ txt: 'TEXTO', img: 'IMAGEM', shape: 'FORMA', pat: 'ÁREA COM PADRÃO', ico: 'ÍCONE BC', qr: 'QR CODE' })[cur.t];
+      if (cur.t === 'txt') { hasText = true; curTxt = cur.txt;
+        grupos = [{ t: 'ALINHAMENTO', ops: [['left', 'esquerda'], ['center', 'centro'], ['right', 'direita']].map(([v, l]) => chip(cur.al === v, l, () => this.upEl({ al: v }))) }, { t: 'CAIXA', ops: [chip(cur.up, 'ALTA', () => this.upEl({ up: true })), chip(!cur.up, 'como digitado', () => this.upEl({ up: false }))] }];
+        cores = [col('COR', 'c')]; sliders = [sl('tamanho', 'fs', 8, Math.round(P.H * .9) + 100, 2), sl('peso', 'wt', 300, 800, 100), sl('largura da letra', 'wd', 75, 100, 1), sl('entrelinha', 'lh', .7, 1.6, .05), sl('espaçamento', 'ls', -.06, .3, .01)]; }
+      else if (cur.t === 'img') { cores = [col('COR ÚNICA', 'tint', 'original')]; sliders = [sl('largura', 'w', 10, Math.round(big), 5)]; }
+      else if (cur.t === 'shape') { grupos = [{ t: 'FORMA', ops: SHAPES.map(([kk, l]) => chip(cur.k === kk, l, () => this.upEl({ k: kk, n: l }))) }]; cores = [col('COR', 'c')]; sliders = [sl('largura', 'w', 10, Math.round(big), 5), sl('altura', 'h', 10, Math.round(big), 5)]; }
+      else if (cur.t === 'pat') { grupos = [{ t: 'PADRÃO', ops: PATS.map(([l, src]) => chip(cur.src === src, l, () => this.upEl({ src, n: 'Padrão ' + l }))) }]; cores = [col('COR', 'c')]; sliders = [sl('largura', 'w', 10, Math.round(big), 5), sl('altura', 'h', 10, Math.round(big), 5), sl('escala', 's', 20, 800, 5)]; }
+      else if (cur.t === 'ico') { cores = [col('RETÂNGULO', 'c1'), col('LOSANGO', 'c2'), col('CÍRCULO', 'c3')]; sliders = [sl('largura', 'w', 10, Math.round(big), 5)]; }
+      else if (cur.t === 'qr') { hasText = true; curTxt = cur.txt; cores = [col('COR DO CÓDIGO', 'c'), col('FUNDO DO CÓDIGO', 'bg', 'sem fundo')]; sliders = [sl('tamanho', 'w', 40, Math.round(big), 5)]; }
+      sliders.push(sl('rotação', 'rot', -180, 180, 1), { l: 'opacidade %', min: 10, max: 100, step: 5, v: Math.round(cur.o * 100), set: (ev) => this.upEl({ o: +ev.target.value / 100 }, 'slo') });
+      const act = (l, fn, tip, red) => ({ l, tip: tip || l, on: fn, c: red ? '#FF8A7A' : '#F5F4EC', bd: red ? '#7A3A32' : '#3A3A36' });
+      acts = [act('↑ Frente', () => this.order(1), 'Trazer para frente'), act('↓ Trás', () => this.order(-1), 'Enviar para trás'), act('⇤⇥ Centro', () => this.upEl({ x: P.W / 2 }), 'Centralizar na horizontal'), act('⤒⤓ Meio', () => this.upEl({ y: P.H / 2 }), 'Centralizar na vertical'), act('Duplicar', () => this.dup(), 'Duplicar (Ctrl+D)'), act('Excluir', () => this.del(), 'Excluir (Delete)', true)];
+    } else {
+      const setBg = (p, key) => this.set(d => { d.bg = { ...(d.bg || {}), ...p }; }, key);
+      grupos = [{ t: 'PADRÃO DO FUNDO', ops: [chip(!b.pat, 'nenhum', () => setBg({ pat: null }))].concat(PATS.map(([l, src]) => chip(b.pat === src, l, () => setBg({ pat: src, pc: b.pc || ink, ps: b.ps || Math.round(base * .14), po: b.po == null ? .3 : b.po })))) }];
+      cores = [colors('COR DO FUNDO', b.c, (c) => setBg({ c }, 'bgc'), ['sem fundo', () => setBg({ c: null })])];
+      if (b.pat) { cores.push(colors('COR DO PADRÃO', b.pc, (c) => setBg({ pc: c }, 'bgpc'))); sliders = [{ l: 'escala', min: 20, max: 800, step: 5, v: b.ps, set: (e) => setBg({ ps: +e.target.value }, 'bgps') }, { l: 'força %', min: 5, max: 100, step: 5, v: Math.round((b.po == null ? .3 : b.po) * 100), set: (e) => setBg({ po: +e.target.value / 100 }, 'bgpo') }]; }
+    }
+    const pieceOps = [];
+    if (P.prod) pieceOps.push({ t: 'COR DA PEÇA', ops: Object.keys(PROD).map(c => chip(doc.prod === c, c, () => this.set(d => { d.prod = c; }))) });
+    if (pk === 'adesivo') pieceOps.push({ t: 'CORTE', ops: CORTES.map(c => chip((doc.corte || 'livre') === c, c, () => this.set(d => { d.corte = c === 'livre' ? null : c; }))) });
+    const svgS = { position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' }, m = Math.round(Math.min(P.W, P.H) * .05), gl = { fill: 'none', stroke: '#FF4FD8', strokeWidth: 1, strokeDasharray: '6 5', vectorEffect: 'non-scaling-stroke' };
+    const exps = [['svg', 'SVG editável', 'Vetor em camadas, texto vivo'], ['pdf', 'PDF tamanho real', P.mm[0] + ' × ' + P.mm[1] + ' mm, para a gráfica'], ['png', 'PNG transparente', 'Arte em alta, 3000 px'], ['jpg', 'Mockup JPG', 'Na peça, para apresentar'], ['zip', 'Pacote completo', 'Tudo + camadas separadas'], ['json', 'Salvar projeto', 'Para reabrir e editar']].map(([kk, l, d], i) => ({ l, d, on: () => this.exp(kk), bg: s.busy ? '#3A3A36' : i === 0 ? '#15E888' : 'transparent', c: i === 0 && !s.busy ? '#0B5E37' : '#F5F4EC', bd: i === 0 ? 'transparent' : '#3A3A36' }));
+    return {
+      pecas: Object.keys(PECAS).map(p => ({ l: PECAS[p].n, on: () => this.setState({ peca: p, sel: null, msg: '' }), bg: p === pk ? '#FBF99D' : 'transparent', c: p === pk ? '#0B5E37' : '#F5F4EC', bd: p === pk ? '#FBF99D' : 'rgba(245,244,236,.35)' })),
+      topo: [{ l: '↶ Desfazer', tip: 'Desfazer (Ctrl+Z)', on: () => this.undo(), bg: 'transparent', c: '#F5F4EC' }, { l: '↷ Refazer', tip: 'Refazer (Ctrl+Shift+Z)', on: () => this.redo(), bg: 'transparent', c: '#F5F4EC' }, { l: 'Guias', tip: 'Mostrar margem de segurança e corte', on: () => this.setState({ guias: !s.guias }), bg: s.guias ? '#F5F4EC' : 'transparent', c: s.guias ? '#0B5E37' : '#F5F4EC' }],
+      pecaNome: P.n.toUpperCase(), modCols: pk === 'caneta' || pk === 'backdrop' ? '1fr' : '1fr 1fr',
+      modelos: tpls(pk).map((t, i) => ({ n: t.n, on: () => this.applyTpl(i), thumb: h('svg', { viewBox: `0 0 ${P.W} ${P.H}`, style: { width: '100%', display: 'block', background: P.prod ? PROD[t.doc.prod] || PROD.cru : CHECK } }, artKids(t.doc, P, 't' + i + '-')) })),
+      tabs: TABS.map(([v, l]) => chip(s.tab === v, l, () => this.setState({ tab: v }))), libBtns, libImgs, libHint, isQRTab: s.tab === 'qr', isUpTab: s.tab === 'enviar',
+      qrVal: s.qr, setQr: (e) => this.setState({ qr: e.target.value }), addQr: () => this.add({ t: 'qr', n: 'QR code', txt: s.qr || ' ', w: Math.round(base * .3), c: C.verde, bg: C.papel }), onUpload: (e) => this.upload(e), onOpen: (e) => this.open(e),
+      dw: Math.round(P.W * k), dh: Math.round(P.H * k), stageBg: P.prod ? PROD[doc.prod] || PROD.cru : CHECK, stageRef: this.stageRef, colRef: this.colRef, mockRef: this.mockRef,
+      stageDown: (e) => this.stageDown(e), sizeDown: (e) => { e.stopPropagation(); e.preventDefault(); this.drag(e, s.sel, 'size'); }, rotDown: (e) => { e.stopPropagation(); e.preventDefault(); this.drag(e, s.sel, 'rot'); },
+      art: h('svg', { 'data-art': 1, viewBox: `0 0 ${P.W} ${P.H}`, style: svgS }, artKids(doc, P, '')),
+      guides: s.guias ? h('svg', { viewBox: `0 0 ${P.W} ${P.H}`, style: { ...svgS, pointerEvents: 'none' } }, h('rect', { x: m, y: m, width: P.W - 2 * m, height: P.H - 2 * m, ...gl }), pk === 'cracha' ? h('rect', { x: 420, y: 44, width: 160, height: 40, rx: 20, ...gl }) : null, pk === 'adesivo' && doc.corte === 'redondo' ? h('circle', { cx: 500, cy: 500, r: 499, ...gl }) : null, pk === 'adesivo' && doc.corte === 'arredondado' ? h('rect', { x: 1, y: 1, width: 998, height: 998, rx: 140, ...gl }) : null) : null,
+      box: cur ? s.box : null, mock: mockNode(doc, P, pk, 'm-'), pieceOps,
+      resumo: `${P.n} · ${P.mm[0]} × ${P.mm[1]} mm · ${P.d}. Arraste para mover, use as alças para girar e redimensionar, Delete para apagar.`,
+      painelT, hasText, curTxt, setTxt: (e) => this.upEl({ txt: e.target.value }, 'txt'), grupos, cores, sliders, acts,
+      hasCamadas: doc.els.length > 0, camadas: doc.els.map((e) => ({ k: ({ txt: 'TEXTO', img: 'IMG', shape: 'FORMA', pat: 'PADRÃO', ico: 'ÍCONE', qr: 'QR' })[e.t], n: e.t === 'txt' ? e.txt.split('\n').join(' ').slice(0, 30) : e.n, on: () => this.setState({ sel: e.id }), bg: e.id === s.sel ? '#2E2E2B' : 'transparent', bd: e.id === s.sel ? '#15E888' : '#2E2E2B' })).reverse(),
+      exps, msg: s.msg || 'Suas mudanças ficam salvas neste navegador.', msgC: /^Erro|Não deu/.test(s.msg) ? '#FF8A7A' : s.msg ? '#15E888' : '#8C8B82',
+    };
+  }
+}
+</script>
+</body>
+</html>
