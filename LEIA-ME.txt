@@ -62,9 +62,13 @@ Troque o texto de "versao". Ele aparece no rodapé do menu.
 
 
 BOM SABER
-- Merch (menu Ferramentas) cria crachás, bolsas, cadernos, canetas, adesivos,
-  camisas e backdrop. Exporta SVG em camadas, PDF no tamanho real, PNG, mockup
-  JPG e um pacote ZIP com tudo. O arquivo de projeto (.json) reabre a arte.
+- Merch (menu Ferramentas) cria o kit da conferência em 16 peças: crachá,
+  cordão, pulseira, prisma de mesa, camisa, boné, bolsa, caderno, caneta,
+  garrafa, copo, adesivo, botton, backdrop, roll-up e placa. Exporta SVG em
+  camadas, PDF no tamanho real, PNG, mockup JPG e um pacote ZIP com tudo. O
+  arquivo de projeto (.json) reabre a arte. "Baixar o kit completo" gera um
+  ZIP com todas as peças de uma vez. Imagens de fora entram pela aba "Imagem
+  de fora", arrastando o arquivo para a arte ou colando com Ctrl+V.
 - O que cada pessoa faz no Estúdio e no Criar fica salvo só no navegador dela.
   O botão "Restaurar padrão" apaga isso e volta ao início.
 - As vinhetas são animações ao vivo. O botão "Baixar MP4" gera o vídeo na
